@@ -39,8 +39,9 @@
                                     <tr>
                                         <th><input type="checkbox" id="sueSelectAllUsers"></th>
                                         <th><?php echo __( 'ID', 'send-users-email' ); ?></th>
-                                        <th><?php echo __( 'Name', 'send-users-email' ); ?></th>
+                                        <th><?php echo __( 'Username', 'send-users-email' ); ?></th>
                                         <th><?php echo __( 'Email', 'send-users-email' ); ?></th>
+                                        <th><?php echo __( 'Display Name', 'send-users-email' ); ?></th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -49,8 +50,9 @@
                                             <td><input type="checkbox" class="sueUserCheck" name="users[]"
                                                        value="<?php echo esc_html($user->ID); ?>"></td>
                                             <td><?php echo esc_html($user->ID); ?></td>
-                                            <td><?php echo esc_html($user->display_name); ?></td>
+                                            <td><?php echo esc_html($user->user_login); ?></td>
                                             <td><?php echo esc_html($user->user_email); ?></td>
+                                            <td><?php echo esc_html($user->display_name); ?></td>
                                         </tr>
 									<?php endforeach; ?>
                                     </tbody>

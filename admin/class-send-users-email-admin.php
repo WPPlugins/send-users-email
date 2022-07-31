@@ -129,7 +129,7 @@ class Send_Users_Email_Admin {
 	 */
 	public function users_email() {
 		// Get system users
-		$blog_users = get_users( array( 'fields' => array( 'ID', 'display_name', 'user_email' ) ) );
+		$blog_users = get_users( array( 'fields' => array( 'ID', 'display_name', 'user_email', 'user_login' ) ) );
 		require_once 'partials/users-email.php';
 	}
 
