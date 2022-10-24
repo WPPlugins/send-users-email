@@ -74,7 +74,7 @@
 	<?php if ( $footer ): ?>
         <tr class="sue-footer">
             <td>
-				<?php echo stripslashes_deep( esc_html( $footer ) ); ?>
+				<?php echo stripslashes_deep( $footer ); ?>
             </td>
         </tr>
 	<?php endif; ?>

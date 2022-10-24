@@ -457,7 +457,7 @@ class Send_Users_Email_Admin {
 				$logo                 = isset( $_REQUEST['logo'] ) ? esc_url_raw( $_REQUEST['logo'] ) : "";
 				$title                = isset( $_REQUEST['title'] ) ? sanitize_text_field( $_REQUEST['title'] ) : "";
 				$tagline              = isset( $_REQUEST['tagline'] ) ? sanitize_text_field( $_REQUEST['tagline'] ) : "";
-				$footer               = isset( $_REQUEST['footer'] ) ? sanitize_text_field( $_REQUEST['footer'] ) : "";
+				$footer               = isset( $_REQUEST['footer'] ) ? wp_kses_post( $_REQUEST['footer'] ) : "";
 				$email_from_name      = isset( $_REQUEST['email_from_name'] ) ? sanitize_text_field( $_REQUEST['email_from_name'] ) : "";
 				$email_from_address   = isset( $_REQUEST['email_from_address'] ) ? sanitize_text_field( $_REQUEST['email_from_address'] ) : "";
 				$reply_to_address     = isset( $_REQUEST['reply_to_address'] ) ? sanitize_text_field( $_REQUEST['reply_to_address'] ) : "";
@@ -518,7 +518,7 @@ class Send_Users_Email_Admin {
 					$options['logo_url']             = esc_url_raw( $logo );
 					$options['email_title']          = stripslashes_deep( wp_strip_all_tags( $title ) );
 					$options['email_tagline']        = stripslashes_deep( wp_strip_all_tags( $tagline ) );
-					$options['email_footer']         = stripslashes_deep( wp_strip_all_tags( $footer ) );
+					$options['email_footer']         = stripslashes_deep( ( $footer ) );
 					$options['email_from_name']      = stripslashes_deep( wp_strip_all_tags( $email_from_name ) );
 					$options['email_from_address']   = stripslashes_deep( wp_strip_all_tags( $email_from_address ) );
 					$options['reply_to_address']     = stripslashes_deep( wp_strip_all_tags( $reply_to_address ) );

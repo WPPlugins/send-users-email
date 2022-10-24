@@ -63,7 +63,7 @@
                                         <label for="footer" class="form-label"><?php echo __( 'Email Footer',
 												'send-users-email' ); ?></label>
                                         <div id="footerHelp"
-                                             class="form-text"><?php echo __( 'Email footer content will be added to all emails at footer part of email.',
+                                             class="form-text"><?php echo __( 'Email footer content will be added to all emails at footer of email (supports HTML).',
 												'send-users-email' ) ?></div>
                                     </td>
                                     <td>
