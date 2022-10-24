@@ -72,7 +72,7 @@ class Send_Users_Email_Admin {
 
 		add_menu_page( __( "Send Users Email", "send-users-email" ),
 			__( "Email to users", "send-users-email" ),
-			'manage_options',
+			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
 			'send-users-email',
 			[ $this, 'admin_dashboard' ],
 			'dashicons-email-alt2',
@@ -82,7 +82,7 @@ class Send_Users_Email_Admin {
 			'send-users-email',
 			__( 'Dashboard', "send-users-email" ),
 			__( 'Dashboard', "send-users-email" ),
-			'manage_options',
+			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
 			'send-users-email',
 			[ $this, 'admin_dashboard' ]
 		);
@@ -91,7 +91,7 @@ class Send_Users_Email_Admin {
 			'send-users-email',
 			__( 'Email Users', "send-users-email" ),
 			__( 'Email Users', "send-users-email" ),
-			'manage_options',
+			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
 			'send-users-email-users',
 			[ $this, 'users_email' ]
 		);
@@ -100,7 +100,7 @@ class Send_Users_Email_Admin {
 			'send-users-email',
 			__( 'Email Roles', "send-users-email" ),
 			__( 'Email Roles', "send-users-email" ),
-			'manage_options',
+			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
 			'send-users-email-roles',
 			[ $this, 'roles_email' ]
 		);
@@ -109,7 +109,7 @@ class Send_Users_Email_Admin {
 			'send-users-email',
 			__( 'Settings', "send-users-email" ),
 			__( 'Settings', "send-users-email" ),
-			'manage_options',
+			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
 			'send-users-email-settings',
 			[ $this, 'settings' ]
 		);
@@ -155,6 +155,9 @@ class Send_Users_Email_Admin {
 		$email_from_address   = $options['email_from_address'] ?? '';
 		$reply_to_address     = $options['reply_to_address'] ?? '';
 		$email_template_style = $options['email_template_style'] ?? '';
+		$roles                = sue_get_roles( [ 'administrator' ] );
+		$selected_roles       = sue_get_selected_roles();
+
 		require_once 'partials/settings.php';
 	}
 
@@ -198,8 +201,7 @@ class Send_Users_Email_Admin {
 				// Cleanup email progress record
 				Send_Users_Email_cleanup::cleanupUserEmailProgress();
 
-				// Check if current user is admin --- For now only administrator can send email
-				if ( current_user_can( 'administrator' ) ) {
+				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 
 					$user_id             = get_current_user_id();
 					$total_email_send    = 0;
@@ -273,7 +275,7 @@ class Send_Users_Email_Admin {
 	 */
 	public function handle_ajax_email_users_progress() {
 
-		if ( current_user_can( 'administrator' ) ) {
+		if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 			$param  = isset( $_REQUEST['param'] ) ? sanitize_text_field( $_REQUEST['param'] ) : "";
 			$action = isset( $_REQUEST['action'] ) ? sanitize_text_field( $_REQUEST['action'] ) : "";
 
@@ -331,8 +333,7 @@ class Send_Users_Email_Admin {
 				// Cleanup email progress record
 				Send_Users_Email_cleanup::cleanupRoleEmailProgress();
 
-				// Check if current user is admin --- For now only administrator can send email
-				if ( current_user_can( 'administrator' ) ) {
+				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 
 					$user_id          = get_current_user_id();
 					$total_email_send = 0;
@@ -407,7 +408,7 @@ class Send_Users_Email_Admin {
 	 */
 	public function handle_ajax_email_roles_progress() {
 
-		if ( current_user_can( 'administrator' ) ) {
+		if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 			$param  = isset( $_REQUEST['param'] ) ? sanitize_text_field( $_REQUEST['param'] ) : "";
 			$action = isset( $_REQUEST['action'] ) ? sanitize_text_field( $_REQUEST['action'] ) : "";
 
@@ -462,7 +463,7 @@ class Send_Users_Email_Admin {
 				$email_from_address   = isset( $_REQUEST['email_from_address'] ) ? sanitize_text_field( $_REQUEST['email_from_address'] ) : "";
 				$reply_to_address     = isset( $_REQUEST['reply_to_address'] ) ? sanitize_text_field( $_REQUEST['reply_to_address'] ) : "";
 				$email_template_style = isset( $_REQUEST['email_template_style'] ) ? sanitize_text_field( $_REQUEST['email_template_style'] ) : "";
-
+				$selected_roles       = isset( $_REQUEST['email_send_roles'] ) ? $_REQUEST['email_send_roles'] : [];
 
 				// Validate inputs
 				$validation_message = [];
@@ -504,8 +505,7 @@ class Send_Users_Email_Admin {
 					wp_send_json( array( 'errors' => $validation_message, 'success' => false ), 422 );
 				}
 
-				// Check if current user is admin --- For now only administrator can send email
-				if ( current_user_can( 'administrator' ) ) {
+				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 
 					$options = get_option( 'sue_send_users_email' );
 
@@ -524,7 +524,20 @@ class Send_Users_Email_Admin {
 					$options['reply_to_address']     = stripslashes_deep( wp_strip_all_tags( $reply_to_address ) );
 					$options['email_template_style'] = stripslashes_deep( wp_strip_all_tags( $email_template_style ) );
 
+					// Roles array adjustments
+					$roles = '';
+					foreach ( $selected_roles as $selected_role ) {
+						$roles .= wp_strip_all_tags( $selected_role ) . ',';
+					}
+
+					$roles = rtrim( $roles, ',' );
+
+					$options['email_send_roles'] = $roles;
+
 					update_option( 'sue_send_users_email', $options );
+
+					// Add or remove email capacity of role
+					sue_add_email_capability_to_roles( $roles );
 
 					wp_send_json( array( 'message' => 'success', 'success' => true ), 200 );
 
@@ -577,6 +590,22 @@ class Send_Users_Email_Admin {
 		}
 
 		return $headers;
+	}
+
+	/**
+	 * Assign capability to send email to admin users automatically if it is not there
+	 */
+	public function check_administrator_capability() {
+		global $current_user;
+		$user_roles = $current_user->roles;
+		if ( in_array( 'administrator', $user_roles ) ) {
+			if ( ! current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
+				$role = get_role( 'administrator' );
+				if ( $role ) {
+					$role->add_cap( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY );
+				}
+			}
+		}
 	}
 
 }

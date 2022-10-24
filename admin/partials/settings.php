@@ -145,6 +145,34 @@
                                 </tr>
                                 <tr>
                                     <td>
+                                        <label for="email_send_roles"
+                                               class="form-label"><?php echo __( 'Roles', 'send-users-email' ); ?></label>
+                                        <div id="emailSendRolesHelp"
+                                             class="form-text"><?php echo __( 'Select role(s) that has access to send emails. Administrators by default has this access.',
+					                            'send-users-email' ) ?><br>
+	                                        <span class="text-danger"><strong><?php echo __( 'Be careful that only intended users have this access.', 'send-users-email' ) ?></strong></span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <?php foreach($roles as $slug => $name): ?>
+                                        <div class="form-check">
+                                            <input
+                                                    class="form-check-input"
+                                                    name="email_send_roles[]"
+                                                    type="checkbox"
+                                                    value="<?php echo esc_html($slug); ?>"
+                                                    id="role-<?php echo esc_html($slug); ?>"
+                                                    <?php if(in_array($slug, $selected_roles)) { echo ' checked'; } ?>
+                                                    style="margin-top: 8px;">
+                                            <label class="form-check-label" for="role-<?php echo esc_html($slug); ?>">
+	                                            <?php echo esc_html($name); ?>
+                                            </label>
+                                        </div>
+                                        <?php endforeach; ?>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
                                         <div class="spinner-border text-info sue-spinner" role="status">
                                             <span class="visually-hidden"><?php echo __( 'Loading...',
 		                                            'send-users-email' ) ?></span>

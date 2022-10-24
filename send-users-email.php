@@ -4,7 +4,7 @@
  * Plugin Name:       Send Users Email
  * Plugin URI:        https://sumanbhattarai.com.np
  * Description:       Easily send emails to your users. Select individual users or role to send the email.
- * Version:           1.0.6
+ * Version:           1.1.0
  * Author:            Suman Bhattarai
  * Author URI:        https://sumanbhattarai.com.np
  * License:           GPL-2.0+
@@ -21,12 +21,17 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * Currently plugin version.
  */
-define( 'SEND_USERS_EMAIL_VERSION', '1.0.6' );
+define( 'SEND_USERS_EMAIL_VERSION', '1.1.0' );
 
 /**
  * Currently plugin version.
  */
 define( 'SEND_USERS_EMAIL_PLUGIN_BASE_PATH', WP_PLUGIN_DIR . '/send-users-email/' );
+
+/**
+ * Email send capability name
+ */
+define( 'SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY', 'sue_send_email_capability' );
 
 /**
  * The code that runs during plugin activation.

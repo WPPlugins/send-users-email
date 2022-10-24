@@ -18,7 +18,7 @@ class Send_Users_Email {
 		if ( defined( 'SEND_USERS_EMAIL_VERSION' ) ) {
 			$this->version = SEND_USERS_EMAIL_VERSION;
 		} else {
-			$this->version = '1.0.6';
+			$this->version = '1.1.0';
 		}
 		$this->plugin_name = 'send-users-email';
 
@@ -40,6 +40,8 @@ class Send_Users_Email {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-send-users-email-admin.php';
 
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'helpers/cleanup.class.php';
+
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'helpers/functions.php';
 
 		$this->loader = new Send_Users_Email_Loader();
 
@@ -83,6 +85,9 @@ class Send_Users_Email {
 
 		// Settings ajax handler
 		$this->loader->add_action( "wp_ajax_sue_settings_ajax", $plugin_admin, 'handle_ajax_admin_settings' );
+
+		// Check admin capability when plugin initialize
+		$this->loader->add_filter( 'init', $plugin_admin, 'check_administrator_capability' );
 
 	}
 
