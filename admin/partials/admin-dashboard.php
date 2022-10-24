@@ -20,7 +20,7 @@
                                 <div class="col-sm-4">
                                     <div class="card shadow">
                                         <div class="card-body">
-                                            <h5 class="card-title"><?php printf( __( '%s', 'send-users-email' ), ucfirst( str_replace( '_', '', $role ) ) ); ?></h5>
+                                            <h5 class="card-title"><?php echo ucfirst( str_replace( '_', '', $role ) ); ?></h5>
                                             <h3 class="card-text badge bg-primary"><?php echo esc_html( $total ); ?></h3>
                                         </div>
                                     </div>

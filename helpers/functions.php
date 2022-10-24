@@ -24,7 +24,7 @@ if ( ! function_exists( 'sue_get_roles' ) ) {
 if ( ! function_exists( 'sue_get_selected_roles' ) ) {
 	function sue_get_selected_roles() {
 		$options        = get_option( 'sue_send_users_email' );
-		$selected_roles = $options['email_send_roles'] ?? [];
+		$selected_roles = $options['email_send_roles'] ?? '';
 
 		$selected_roles   = explode( ',', $selected_roles );
 		$selected_roles[] = 'administrator';
