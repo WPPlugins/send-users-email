@@ -18,29 +18,65 @@
                         <div class="mb-4">
                             <div class="sue-role-email-list">
                                 <label class="form-label"><?php echo __( 'Select Role(s)', 'send-users-email' ); ?></label>
-                                <ul class="list-group">
-									<?php foreach ( $roles as $slug => $user_count ): ?>
-										<?php if ( $user_count ): ?>
+                                <div class="row">
+                                    <div class="col-md-6">
+	                                    <?php $roles_count = 0; ?>
+                                        <ul class="list-group">
+		                                    <?php foreach ( $roles as $slug => $user_count ): ?>
+			                                    <?php if ( $user_count ): ?>
+			                                    <?php if ( $roles_count % 2 == 0 ): ?>
+                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input roleCheckbox" name="roles[]"
+                                                                   type="checkbox"
+                                                                   value="<?php echo esc_attr( $slug ); ?>"
+                                                                   id="<?php echo esc_attr( $slug ); ?>"
+                                                                   style="margin-top: 7px;">
+                                                            <label class="form-check-label"
+                                                                   for="<?php echo esc_attr( $slug ); ?>">
+							                                    <?php echo ucwords( str_replace( '_', ' ',
+								                                    esc_html( $slug ) ) ); ?>
+                                                            </label>
+                                                        </div>
+                                                        <span class="badge bg-primary rounded-pill"><?php echo esc_html($user_count); ?></span>
+                                                    </li>
+			                                    <?php endif; ?>
+			                                    <?php endif; ?>
+			                                    <?php $roles_count++; ?>
+		                                    <?php endforeach; ?>
+                                        </ul>
+                                    </div>
 
-                                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div class="form-check">
-                                                    <input class="form-check-input roleCheckbox" name="roles[]"
-                                                           type="checkbox"
-                                                           value="<?php echo esc_attr( $slug ); ?>"
-                                                           id="<?php echo esc_attr( $slug ); ?>"
-                                                           style="margin-top: 7px;">
-                                                    <label class="form-check-label"
-                                                           for="<?php echo esc_attr( $slug ); ?>">
-	                                                    <?php echo ucwords( str_replace( '_', ' ',
-		                                                    esc_html( $slug ) ) ); ?>
-                                                    </label>
-                                                </div>
-                                                <span class="badge bg-primary rounded-pill"><?php echo esc_html($user_count); ?></span>
-                                            </li>
+                                    <div class="col-md-6">
+	                                    <?php $roles_count = 0; ?>
+                                        <ul class="list-group">
+			                                <?php foreach ( $roles as $slug => $user_count ): ?>
+				                                <?php if ( $user_count ): ?>
+                                                <?php if ( $roles_count % 2 == 1 ): ?>
+                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input roleCheckbox" name="roles[]"
+                                                                   type="checkbox"
+                                                                   value="<?php echo esc_attr( $slug ); ?>"
+                                                                   id="<?php echo esc_attr( $slug ); ?>"
+                                                                   style="margin-top: 7px;">
+                                                            <label class="form-check-label"
+                                                                   for="<?php echo esc_attr( $slug ); ?>">
+								                                <?php echo ucwords( str_replace( '_', ' ',
+									                                esc_html( $slug ) ) ); ?>
+                                                            </label>
+                                                        </div>
+                                                        <span class="badge bg-primary rounded-pill"><?php echo esc_html($user_count); ?></span>
+                                                    </li>
 
-										<?php endif; ?>
-									<?php endforeach; ?>
-                                </ul>
+				                                <?php endif; ?>
+				                                <?php endif; ?>
+				                                <?php $roles_count++; ?>
+			                                <?php endforeach; ?>
+                                        </ul>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
 

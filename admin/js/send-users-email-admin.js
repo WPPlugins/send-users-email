@@ -79,6 +79,7 @@
                         fieldSel.addClass('is-invalid');
                         fieldSel.after('<div class="invalid-feedback error-msg">' + errors[field] + '</div>');
                     }
+                    scrollToError();
                 }
             }
         }).always(function () {
@@ -125,6 +126,7 @@
                         fieldSel.addClass('is-invalid');
                         fieldSel.after('<div class="invalid-feedback error-msg">' + errors[field] + '</div>');
                     }
+                    scrollToError();
                 }
             }
         }).always(function () {
@@ -167,6 +169,7 @@
                         fieldSel.addClass('is-invalid');
                         fieldSel.after('<div class="invalid-feedback error-msg">' + errors[field] + '</div>');
                     }
+                    scrollToError();
                 }
             }
         }).always(function () {
@@ -188,6 +191,14 @@
         progressSel.attr("aria-valuenow", val);
         progressSel.text(val + "%");
         progressSel.css('width', val + "%");
+    }
+
+    function scrollToError() {
+        var errorMsgSel = $(".error-msg");
+        errorMsgSel.first().css('font-weight', 'bold');
+        $('html, body').animate({
+            scrollTop: errorMsgSel.first().offset().top - 125
+        }, 500);
     }
 
 })(jQuery);

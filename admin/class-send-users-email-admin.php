@@ -109,7 +109,7 @@ class Send_Users_Email_Admin {
 			'send-users-email',
 			__( 'Settings', "send-users-email" ),
 			__( 'Settings', "send-users-email" ),
-			SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY,
+			'manage_options',
 			'send-users-email-settings',
 			[ $this, 'settings' ]
 		);
