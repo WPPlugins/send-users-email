@@ -1,6 +1,14 @@
 (function ($) {
     'use strict';
 
+    /* Enable tooltips */
+    initializeBSTooltip();
+
+    $( document ).ajaxComplete(function( event, request, settings ) {
+        initializeBSTooltip();
+    });
+
+
     /* Custom filtering function which will search data in column four between two values */
     $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
         var min = parseInt($('#minID').val(), 10);
@@ -44,7 +52,7 @@
 
 
     // Initialise tinymce
-    $("#sue-user-email-btn, #sue-roles-email-btn").mousedown(function () {
+    $("#sue-user-email-btn, #sue-roles-email-btn, #sue-email-premade-templates-btn").mousedown(function () {
         tinyMCE.triggerSave();
     });
 
@@ -180,6 +188,9 @@
     });
 
 
+    
+
+
     function showSpinner(show = true) {
         var spinner = $('.sue-spinner');
         show ? spinner.show() : spinner.hide();
@@ -199,6 +210,11 @@
         $('html, body').animate({
             scrollTop: errorMsgSel.first().offset().top - 125
         }, 500);
+    }
+
+    function initializeBSTooltip() {
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
     }
 
 })(jQuery);

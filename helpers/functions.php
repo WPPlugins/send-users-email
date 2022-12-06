@@ -55,3 +55,15 @@ if ( ! function_exists( 'sue_add_email_capability_to_roles' ) ) {
 		}
 	}
 }
+
+if ( ! function_exists( 'sue_get_plugin_url' ) ) {
+	function sue_get_plugin_url( $file = '' ) {
+		return SEND_USERS_EMAIL_PLUGIN_BASE_URL . $file;
+	}
+}
+
+if ( ! function_exists( 'sue_get_asset_url' ) ) {
+	function sue_get_asset_url( $file = '' ) {
+		return SEND_USERS_EMAIL_PLUGIN_BASE_URL . '/assets/' . $file;
+	}
+}

@@ -1,6 +1,6 @@
 <div class="card shadow">
 	<div class="card-body">
-		<h5 class="card-title"><?php echo __( 'Placeholder', 'send-users-email' ); ?></h5>
+		<h5 class="card-title text-uppercase"><?php echo __( 'Placeholder', 'send-users-email' ); ?></h5>
 		<p class="card-text"><?php echo __( 'You can use following placeholder to replace user detail on email.', 'send-users-email' ); ?></p>
 		<table class="table table-borderless">
 			<tr>
