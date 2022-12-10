@@ -232,6 +232,7 @@ class Send_Users_Email_Admin
                 $message = ( isset( $_REQUEST['sue_user_email_message'] ) ? wp_kses_post( $_REQUEST['sue_user_email_message'] ) : "" );
                 $users = $_REQUEST['users'] ?? [];
                 $users = array_map( 'sanitize_text_field', $users );
+                $resMessage = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
                 // Validate inputs
                 $validation_message = [];
                 if ( empty($subject) || strlen( $subject ) < 2 || strlen( $subject ) > 200 ) {
@@ -281,6 +282,7 @@ class Send_Users_Email_Admin
                         $username = $user->user_login;
                         $display_name = $user->display_name;
                         $user_email = sanitize_email( $user->user_email );
+                        $user_id = (int) $user->ID;
                         $user_meta = get_user_meta( $user->ID );
                         $first_name = $user_meta['first_name'][0] ?? '';
                         $last_name = $user_meta['last_name'][0] ?? '';
@@ -291,7 +293,8 @@ class Send_Users_Email_Admin
                             $display_name,
                             $first_name,
                             $last_name,
-                            $user_email
+                            $user_email,
+                            $user_id
                         );
                         $email_subject = $subject;
                         // Send email
@@ -311,7 +314,7 @@ class Send_Users_Email_Admin
                     // Cleanup email progress record
                     Send_Users_Email_cleanup::cleanupUserEmailProgress();
                     wp_send_json( array(
-                        'message' => 'success',
+                        'message' => $resMessage,
                         'success' => true,
                     ), 200 );
                 }
@@ -371,6 +374,7 @@ class Send_Users_Email_Admin
                 $roles = $_REQUEST['roles'] ?? [];
                 $roles = array_map( 'sanitize_text_field', $roles );
                 $roles_string = implode( ', ', $roles );
+                $resMessage = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
                 // Validate inputs
                 $validation_message = [];
                 if ( empty($subject) || strlen( $subject ) < 2 || strlen( $subject ) > 200 ) {
@@ -420,6 +424,7 @@ class Send_Users_Email_Admin
                         $username = $user->user_login;
                         $display_name = $user->display_name;
                         $user_email = sanitize_email( $user->user_email );
+                        $user_id = (int) $user->ID;
                         $user_meta = get_user_meta( $user->ID );
                         $first_name = $user_meta['first_name'][0] ?? '';
                         $last_name = $user_meta['last_name'][0] ?? '';
@@ -430,7 +435,8 @@ class Send_Users_Email_Admin
                             $display_name,
                             $first_name,
                             $last_name,
-                            $user_email
+                            $user_email,
+                            $user_id
                         );
                         $email_subject = $subject;
                         // Send email
@@ -450,7 +456,7 @@ class Send_Users_Email_Admin
                     // Cleanup email progress record
                     Send_Users_Email_cleanup::cleanupRoleEmailProgress();
                     wp_send_json( array(
-                        'message' => 'success',
+                        'message' => $resMessage,
                         'success' => true,
                     ), 200 );
                 }
@@ -618,7 +624,8 @@ class Send_Users_Email_Admin
         $display_name,
         $first_name,
         $last_name,
-        $user_email
+        $user_email,
+        $user_id
     )
     {
         $email_body = str_replace( '{{username}}', $username, $email_body );
@@ -626,6 +633,7 @@ class Send_Users_Email_Admin
         $email_body = str_replace( '{{user_first_name}}', $first_name, $email_body );
         $email_body = str_replace( '{{user_last_name}}', $last_name, $email_body );
         $email_body = str_replace( '{{user_email}}', $user_email, $email_body );
+        $email_body = str_replace( '{{user_id}}', $user_id, $email_body );
         return nl2br( $email_body );
     }
     

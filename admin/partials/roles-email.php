@@ -233,5 +233,9 @@ require plugin_dir_path( __FILE__ ) . 'templates/placeholder-instruction.php';
 
         </div>
 
+	    <?php 
+require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/toast.php';
+?>
+
     </div>
 </div>

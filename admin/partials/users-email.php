@@ -161,6 +161,9 @@ echo  __( 'Loading...', 'send-users-email' ) ;
 require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 ?>
 
+	        <?php 
+?>
+
 			<?php 
 ?>
                 <div class="card shadow">
@@ -183,6 +186,10 @@ require plugin_dir_path( __FILE__ ) . 'templates/placeholder-instruction.php';
 ?>
 
         </div>
+
+	    <?php 
+require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/toast.php';
+?>
 
     </div>
 </div>

@@ -313,5 +313,9 @@ echo  __( "If from Name and from Email set here is not working, please make sure
             </div>
         </div>
 
+	    <?php 
+require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/toast.php';
+?>
+
     </div>
 </div>

@@ -5,7 +5,7 @@ Tags: email, email users, email roles, send email
 Requires at least: 5.7
 Tested up to: 6.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.2.1 =
+* UX improvement for error/success message
+* user_id placeholder added
 
 = 1.2.0 =
 * Pro Version release

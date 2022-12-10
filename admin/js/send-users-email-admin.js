@@ -34,6 +34,36 @@
         "order": [[1, "asc"]]
     });
 
+    /* </fs_premium_only> */
+    // Set hidden column on load
+    var sueUserTblColsToHide = localStorage.getItem('sueUserTblColsToHide');
+    if (sueUserTblColsToHide != null) {
+        var colIdx = sueUserTblColsToHide.split(',');
+        for (let i = 0; i < colIdx.length; i++) {
+            var column = sueUserTbl.column(colIdx[i]);
+            column.visible(!column.visible());
+            $('.hideUserColumn').each(function () {
+                if ($(this).val() == colIdx[i]) {
+                    $(this).prop('checked', 'checked');
+                }
+            });
+        }
+    }
+
+    // Handle hidden column checkbox check
+    $('.hideUserColumn').change(function () {
+        var sueUserTblColsToHide = [];
+        var column = sueUserTbl.column($(this).attr('data-column'));
+        column.visible(!column.visible());
+        $('.hideUserColumn').each(function () {
+            if ($(this).is(':checked')) {
+                sueUserTblColsToHide.push($(this).val());
+            }
+        });
+        localStorage.setItem('sueUserTblColsToHide', sueUserTblColsToHide);
+    });
+    /* </fs_premium_only> */
+
     // Event listener to the two range filtering inputs to redraw on input
     $('#minID, #maxID').keyup(function () {
         sueUserTbl.draw();
@@ -75,7 +105,7 @@
         postData += "&action=sue_user_email_ajax&param=send_email_user";
         $.post(ajaxurl, postData, function (res) {
             if (res.success === true) {
-                $('.sue-messages').html('<div class="alert alert-success">Emails sent Successfully.</div>');
+                showToast(res.message);
                 $(".sueUserCheck").removeAttr('checked');
             }
         }).fail(function (res) {
@@ -90,6 +120,7 @@
                     scrollToError();
                 }
             }
+            showToast('Oops! Something went wrong!', 'danger');
         }).always(function () {
             clearInterval(email_users_email_progress);
             $("#sue-user-email-btn").attr('disabled', false);
@@ -122,7 +153,7 @@
         postData += "&action=sue_role_email_ajax&param=send_email_role";
         $.post(ajaxurl, postData, function (res) {
             if (res.success === true) {
-                $('.sue-messages').html('<div class="alert alert-success">Emails sent Successfully.</div>');
+                showToast(res.message);
                 $(".roleCheckbox").removeAttr('checked');
             }
         }).fail(function (res) {
@@ -137,6 +168,7 @@
                     scrollToError();
                 }
             }
+            showToast('Oops! Something went wrong!', 'danger');
         }).always(function () {
             clearInterval(email_roles_email_progress);
             $("#sue-roles-email-btn").attr('disabled', false);
@@ -166,7 +198,7 @@
         postData += "&action=sue_settings_ajax&param=sue_settings";
         $.post(ajaxurl, postData, function (res) {
             if (res.success === true) {
-                $('.sue-messages').html('<div class="alert alert-success">Settings saved Successfully.</div>');
+                showToast('Settings save successfully!');
             }
         }).fail(function (res) {
             if (res.responseJSON !== undefined) {
@@ -180,6 +212,7 @@
                     scrollToError();
                 }
             }
+            showToast('Oops! Something went wrong!', 'danger');
         }).always(function () {
             $("#sue-settings-btn").attr('disabled', false);
             showSpinner(false);
@@ -215,6 +248,15 @@
     function initializeBSTooltip() {
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
         [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
+    }
+
+    function showToast(message = 'Success', type = 'success') {
+        const toastSel = document.getElementById('liveToast');
+        $('.toast-body').text(message);
+        $('#liveToast').removeClass('text-bg-success text-bg-danger');
+        $('#liveToast').addClass('text-bg-' + type);
+        const toast = new bootstrap.Toast(toastSel);
+        toast.show();
     }
 
 })(jQuery);
