@@ -11,22 +11,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title><?php bloginfo('name'); ?></title>
+    <title><?php bloginfo( 'name' ); ?></title>
     <meta charset="UTF-8"/>
 
     <style>
         .sue-logo td {
             text-align: center;
         }
+
         .sue-logo img {
             max-height: 75px;
         }
+
         .sue-title {
             text-align: center;
         }
+
         .sue-tagline {
             text-align: center;
         }
+
         .sue-footer td {
             text-align: center;
             padding-top: 30px;
@@ -46,7 +50,7 @@
 	<?php if ( esc_url_raw( $logo ) ): ?>
         <tr class="sue-logo">
             <td>
-                <img src="<?php echo esc_url_raw( $logo ); ?>" alt="<?php bloginfo('name'); ?>"/>
+                <img src="<?php echo esc_url_raw( $logo ); ?>" alt="<?php bloginfo( 'name' ); ?>"/>
             </td>
         </tr>
 	<?php endif; ?>

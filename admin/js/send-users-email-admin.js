@@ -37,7 +37,7 @@
     /* </fs_premium_only> */
     // Set hidden column on load
     var sueUserTblColsToHide = localStorage.getItem('sueUserTblColsToHide');
-    if (sueUserTblColsToHide != null) {
+    if (sueUserTblColsToHide) {
         var colIdx = sueUserTblColsToHide.split(',');
         for (let i = 0; i < colIdx.length; i++) {
             var column = sueUserTbl.column(colIdx[i]);

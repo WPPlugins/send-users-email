@@ -5,7 +5,7 @@ Tags: email, email users, email roles, send email
 Requires at least: 5.7
 Tested up to: 6.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,21 @@ Send user email allows you to easily send email by selecting individual user(s) 
 This plugin has a very simple interface with minimal features so that you can just send simple emails without having to fiddle around with tons of settings.
 
 This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that tap on `wp_mail` functions works with this plugin.
+
+= Features =
+- Send email to users in your site
+- Send email by selecting individual users
+- Send email by selecting roles
+- Placeholder in email to personalize message
+- Ability to add style to your email using CSS
+
+= Pro only Features =
+- All feature of free version
+- Email queue system (slowly send emails so that you stay with your email provider limit and improve delivery)
+- Email templates (Sending same text email over and over again? Save it once and reuse it with ease. Save your time)
+- Email styles (Don't know how to style email? Pro version has well crafted email with various color schemes)
+- Placeholder on email subject
+- Clutter free UI
 
 == Installation ==
 
@@ -40,9 +55,14 @@ Yes. You are able to choose one or many roles at a time and send email.
 
 Emails are processed immediately and there is no delay. However, depending on your hosting or mail service provides, there might be slight delay in delivery.
 
+= I am using Gmail as email service provider (or any other provider) and user are not getting emails. =
+
+This plugin only acts as a bridge between your user database and email service provider. Its upto email provider to either send or block sent emails. If your delivery is not consistent, please contact your email provider support or hosting to see if you are hitting their limit.
+
 = I have many users in my system and many are not getting the emails? =
 
 Since, processing is happening immediately, low `max execution time` in PHP setting might terminate the process. Try increasing the max execution time.
+
 
 = I have an issue/question/suggestion/request? =
 
@@ -56,9 +76,15 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 
 == Changelog ==
 
+= 1.3.0 =
+* UX improvement
+* Minor bug fixes
+
+
 = 1.2.1 =
 * UX improvement for error/success message
 * user_id placeholder added
+
 
 = 1.2.0 =
 * Pro Version release
@@ -96,3 +122,8 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 
 = 1.0.0 =
 * Initial release
+
+== Credits ==
+* [unDraw](https://undraw.co/) - Illustrations
+* [Bootstrap](https://getbootstrap.com/) - UI
+* [DataTables](https://datatables.net/) - Tables
