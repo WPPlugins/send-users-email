@@ -107,6 +107,9 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".sueUserCheck").removeAttr('checked');
+                if(res.warning !== '') {
+                    showWarningToast(res.warning);
+                }
             }
         }).fail(function (res) {
             if (res.responseJSON !== undefined) {
@@ -155,6 +158,9 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".roleCheckbox").removeAttr('checked');
+                if(res.warning !== '') {
+                    showWarningToast(res.warning);
+                }
             }
         }).fail(function (res) {
             if (res.responseJSON !== undefined) {
@@ -252,10 +258,20 @@
 
     function showToast(message = 'Success', type = 'success') {
         const toastSel = document.getElementById('liveToast');
-        $('.toast-body').text(message);
+        $('#liveToast .toast-body').text(message);
         $('#liveToast').removeClass('text-bg-success text-bg-danger');
         $('#liveToast').addClass('text-bg-' + type);
         const toast = new bootstrap.Toast(toastSel);
+        toast.show();
+    }
+
+    function showWarningToast(message = 'Warning', type = 'warning') {
+        const toastSel = document.getElementById('warningToast');
+        $('#warningToast .toast-body').text(message);
+        $('#warningToast').removeClass('text-bg-success text-bg-danger');
+        $('#warningToast').addClass('text-bg-' + type);
+        const toast = new bootstrap.Toast(toastSel);
+        toast.delay = 5000;
         toast.show();
     }
 

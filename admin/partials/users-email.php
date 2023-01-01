@@ -166,9 +166,6 @@
 						?></p>
                 </div>
             </div>
-			<?php
-			?>
-
 
 			<?php
 			// Include placeholder instructions

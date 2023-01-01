@@ -5,17 +5,19 @@ Tags: email, email users, email roles, send email
 Requires at least: 5.7
 Tested up to: 6.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Send user email plugin helps administrators to send email to their system users either by selecting individual or roles.
+Send Users Email plugin helps administrators to send email to their system users either by selecting individual or roles.
+
+[Pro](https://sendusersemail.com/)
 
 == Description ==
 
-Send user email allows you to easily send email by selecting individual user(s) or send bulk messages using role(s).
+Send user email allows you to easily send bulk emails by selecting individual user(s) or send bulk messages using role(s).
 
-This plugin has a very simple interface with minimal features so that you can just send simple emails without having to fiddle around with tons of settings.
+This plugin has a very simple interface with necessary features so that you can just send simple emails without having to fiddle around with tons of settings.
 
 This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that tap on `wp_mail` functions works with this plugin.
 
@@ -25,10 +27,11 @@ This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that
 - Send email by selecting roles
 - Placeholder in email to personalize message
 - Ability to add style to your email using CSS
+- Ability to add social icon links to emails
 
 = Pro only Features =
 - All feature of free version
-- Email queue system (slowly send emails so that you stay with your email provider limit and improve delivery)
+- Email queue system (slowly send emails so that you stay within your email provider limit and improve delivery)
 - Email templates (Sending same text email over and over again? Save it once and reuse it with ease. Save your time)
 - Email styles (Don't know how to style email? Pro version has well crafted email with various color schemes)
 - Placeholder on email subject
@@ -53,20 +56,20 @@ Yes. You are able to choose one or many roles at a time and send email.
 
 = When is email send? =
 
-Emails are processed immediately and there is no delay. However, depending on your hosting or mail service provides, there might be slight delay in delivery.
+Emails are processed immediately and there is no delay. However, depending on your hosting or mail service provides, there might be slight delay in delivery. Pro version however has option to send emails via queue.
 
 = I am using Gmail as email service provider (or any other provider) and user are not getting emails. =
 
-This plugin only acts as a bridge between your user database and email service provider. Its upto email provider to either send or block sent emails. If your delivery is not consistent, please contact your email provider support or hosting to see if you are hitting their limit.
+This plugin only acts as a bridge between your site and email service provider. Its upto email provider to deliver or block sent emails. If your delivery is not consistent, please contact your email provider support or hosting to see if you are hitting their limit. Plugin does attempt to let you know when your email are not sent. If this happens, please check your logs or email service provider usage for any issues.
 
 = I have many users in my system and many are not getting the emails? =
 
-Since, processing is happening immediately, low `max execution time` in PHP setting might terminate the process. Try increasing the max execution time.
-
+Since, processing is happening immediately, low `max execution time` in PHP setting might terminate the process. Try increasing the max execution time. For Pro version of the plugin, you can avoid this issue by adding your emails to queue so that they are sent gradually with help of cron.
 
 = I have an issue/question/suggestion/request? =
 
 Please post your issue/question/suggestion/request to support forum. I will try and address it as soon as possible.
+
 
 == Screenshots ==
 
@@ -75,6 +78,12 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.3.1 =
+* UX improvement to better report failed email send attempt
+* Feature to add Social media link on email template
+* Bug fix: New line to break tag addition
+
 
 = 1.3.0 =
 * UX improvement

@@ -6,6 +6,15 @@
 class Send_Users_Email_Admin {
 	private $plugin_name;
 	private $version;
+	public static $social = array(
+		'facebook',
+		'instagram',
+		'linkedin',
+		'skype',
+		'tiktok',
+		'twitter',
+		'youtube'
+	);
 	/**
 	 * Add all admin page slugs here ...
 	 */
@@ -205,6 +214,7 @@ class Send_Users_Email_Admin {
 		$email_template_style = $options['email_template_style'] ?? '';
 		$roles                = sue_get_roles( [ 'administrator' ] );
 		$selected_roles       = sue_get_selected_roles();
+		$social               = $options['social'] ?? [];
 		require_once 'partials/settings.php';
 	}
 
@@ -218,12 +228,13 @@ class Send_Users_Email_Admin {
 			$action = ( isset( $_REQUEST['action'] ) ? sanitize_text_field( $_REQUEST['action'] ) : "" );
 
 			if ( $param == 'send_email_user' && $action == 'sue_user_email_ajax' ) {
-				$subject     = ( isset( $_REQUEST['subject'] ) ? sanitize_text_field( $_REQUEST['subject'] ) : "" );
-				$message     = ( isset( $_REQUEST['sue_user_email_message'] ) ? wp_kses_post( $_REQUEST['sue_user_email_message'] ) : "" );
-				$users       = $_REQUEST['users'] ?? [];
-				$users       = array_map( 'sanitize_text_field', $users );
-				$email_style = 'default';
-				$resMessage  = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
+				$subject        = ( isset( $_REQUEST['subject'] ) ? sanitize_text_field( $_REQUEST['subject'] ) : "" );
+				$message        = ( isset( $_REQUEST['sue_user_email_message'] ) ? wp_kses_post( $_REQUEST['sue_user_email_message'] ) : "" );
+				$users          = $_REQUEST['users'] ?? [];
+				$users          = array_map( 'sanitize_text_field', $users );
+				$email_style    = 'default';
+				$resMessage     = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
+				$warningMessage = '';
 				// Validate inputs
 				$validation_message = [];
 				if ( empty( $subject ) || strlen( $subject ) < 2 || strlen( $subject ) > 200 ) {
@@ -250,6 +261,7 @@ class Send_Users_Email_Admin {
 					$user_id             = get_current_user_id();
 					$total_email_send    = 0;
 					$total_email_to_send = count( $users );
+					$total_failed_email  = 0;
 					$options             = get_option( 'sue_send_users_email' );
 					if ( ! $options ) {
 						update_option( 'sue_send_users_email', [] );
@@ -291,12 +303,14 @@ class Send_Users_Email_Admin {
 						$email_subject = $subject;
 						// Send email
 						$email_template = $this->email_template( $email_body, $email_style );
-						wp_mail(
+						if ( ! wp_mail(
 							$user_email,
-							$subject,
+							$email_subject,
 							$email_template,
 							$headers
-						);
+						) ) {
+							$total_failed_email ++;
+						}
 						$email_body     = '';
 						$email_template = '';
 						$total_email_send ++;
@@ -305,9 +319,15 @@ class Send_Users_Email_Admin {
 					}
 					// Cleanup email progress record
 					Send_Users_Email_cleanup::cleanupUserEmailProgress();
+					if ( $total_failed_email > 0 ) {
+						$warningMessage = 'Plugin tried to send ' . count( $users ) . ' ' . _n( 'email', 'emails',
+								count( $users ) ) . ' but ' . $total_failed_email . ' ' . _n( 'email', 'emails',
+								$total_failed_email ) . ' failed to send. Please check logs for possible errors.';
+					}
 					wp_send_json( array(
 						'message' => $resMessage,
 						'success' => true,
+						'warning' => $warningMessage,
 					), 200 );
 				}
 
@@ -359,13 +379,14 @@ class Send_Users_Email_Admin {
 			$action = ( isset( $_REQUEST['action'] ) ? sanitize_text_field( $_REQUEST['action'] ) : "" );
 
 			if ( $param == 'send_email_role' && $action == 'sue_role_email_ajax' ) {
-				$subject      = ( isset( $_REQUEST['subject'] ) ? sanitize_text_field( $_REQUEST['subject'] ) : "" );
-				$message      = ( isset( $_REQUEST['sue_user_email_message'] ) ? wp_kses_post( $_REQUEST['sue_user_email_message'] ) : "" );
-				$roles        = $_REQUEST['roles'] ?? [];
-				$roles        = array_map( 'sanitize_text_field', $roles );
-				$email_style  = 'default';
-				$roles_string = implode( ', ', $roles );
-				$resMessage   = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
+				$subject        = ( isset( $_REQUEST['subject'] ) ? sanitize_text_field( $_REQUEST['subject'] ) : "" );
+				$message        = ( isset( $_REQUEST['sue_user_email_message'] ) ? wp_kses_post( $_REQUEST['sue_user_email_message'] ) : "" );
+				$roles          = $_REQUEST['roles'] ?? [];
+				$roles          = array_map( 'sanitize_text_field', $roles );
+				$email_style    = 'default';
+				$roles_string   = implode( ', ', $roles );
+				$resMessage     = __( '🚀🚀🚀 Email(s) sent successfully!', 'send-users-email' );
+				$warningMessage = '';
 				// Validate inputs
 				$validation_message = [];
 				if ( empty( $subject ) || strlen( $subject ) < 2 || strlen( $subject ) > 200 ) {
@@ -391,6 +412,7 @@ class Send_Users_Email_Admin {
 				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
 					$user_id             = get_current_user_id();
 					$total_email_send    = 0;
+					$total_failed_email  = 0;
 					$user_details        = get_users( array(
 						'fields'   => array(
 							'ID',
@@ -433,12 +455,14 @@ class Send_Users_Email_Admin {
 						$email_subject = $subject;
 						// Send email
 						$email_template = $this->email_template( $email_body, $email_style );
-						wp_mail(
+						if ( ! wp_mail(
 							$user_email,
-							$subject,
+							$email_subject,
 							$email_template,
 							$headers
-						);
+						) ) {
+							$total_failed_email ++;
+						}
 						$email_body     = '';
 						$email_template = '';
 						$total_email_send ++;
@@ -447,9 +471,15 @@ class Send_Users_Email_Admin {
 					}
 					// Cleanup email progress record
 					Send_Users_Email_cleanup::cleanupRoleEmailProgress();
+					if ( $total_failed_email > 0 ) {
+						$warningMessage = 'Plugin tried to send ' . $total_email_to_send . ' ' . _n( 'email', 'emails',
+								$total_email_to_send ) . ' but ' . $total_failed_email . ' ' . _n( 'email', 'emails',
+								$total_failed_email ) . ' failed to send. Please check logs for possible errors.';
+					}
 					wp_send_json( array(
 						'message' => $resMessage,
 						'success' => true,
+						'warning' => $warningMessage,
 					), 200 );
 				}
 
@@ -502,6 +532,7 @@ class Send_Users_Email_Admin {
 		$tagline = $options['email_tagline'] ?? '';
 		$footer  = $options['email_footer'] ?? '';
 		$styles  = $options['email_template_style'] ?? '';
+		$social  = $options['social'] ?? [];
 		if ( ! $style ) {
 			$style = 'default';
 		}
@@ -531,6 +562,7 @@ class Send_Users_Email_Admin {
 				$reply_to_address     = ( isset( $_REQUEST['reply_to_address'] ) ? sanitize_text_field( $_REQUEST['reply_to_address'] ) : "" );
 				$email_template_style = ( isset( $_REQUEST['email_template_style'] ) ? sanitize_text_field( $_REQUEST['email_template_style'] ) : "" );
 				$selected_roles       = ( isset( $_REQUEST['email_send_roles'] ) ? $_REQUEST['email_send_roles'] : [] );
+				$socials              = ( isset( $_REQUEST['social'] ) ? $_REQUEST['social'] : [] );
 				// Validate inputs
 				$validation_message = [];
 				if ( ! empty( $logo ) && ! wp_http_validate_url( $logo ) ) {
@@ -593,8 +625,18 @@ class Send_Users_Email_Admin {
 					foreach ( $selected_roles as $selected_role ) {
 						$roles .= wp_strip_all_tags( $selected_role ) . ',';
 					}
-					$roles                       = rtrim( $roles, ',' );
+					$roles = rtrim( $roles, ',' );
+					// Social media links
+					$socialMedias = [];
+					foreach ( $socials as $platform => $url ) {
+						$platform = sanitize_text_field( $platform );
+						$url      = sanitize_text_field( $url );
+						if ( ! empty( $url ) ) {
+							$socialMedias[ $platform ] = $url;
+						}
+					}
 					$options['email_send_roles'] = $roles;
+					$options['social']           = $socialMedias;
 					update_option( 'sue_send_users_email', $options );
 					// Add or remove email capacity of role
 					sue_add_email_capability_to_roles( $roles );
@@ -631,8 +673,37 @@ class Send_Users_Email_Admin {
 		$email_body = str_replace( '{{user_first_name}}', $first_name, $email_body );
 		$email_body = str_replace( '{{user_last_name}}', $last_name, $email_body );
 		$email_body = str_replace( '{{user_email}}', $user_email, $email_body );
+		$email_body = str_replace( '{{user_id}}', $user_id, $email_body );
+		$email_body = nl2br( $email_body );
+		// Filter out closing tags
+		$tags_with_br = [
+			'p',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'ul',
+			'ol',
+			'li',
+			'tr',
+			'th',
+			'td'
+		];
+		foreach ( $tags_with_br as $tag ) {
+			$email_body = preg_replace( "/<\\/{$tag}>(\\s+)?<br \\/>/", "</{$tag}>", $email_body );
+		}
+		// Filter out opening tags
+		$tags_with_br = [ 'table', 'tbody', 'tr' ];
+		foreach ( $tags_with_br as $tag ) {
+			$email_body = preg_replace( "/<{$tag}>(\\s+)?<br \\/>/", "<{$tag}>", $email_body );
+		}
+		$email_body = str_replace( "<hr /><br />", "<hr />", $email_body );
+		$email_body = preg_replace( "/<br \\/>(\n+)?<br \\/>/", "<br />", $email_body );
+		$email_body = preg_replace( "/<br>(\n+)?<br>/", "<br />", $email_body );
 
-		return str_replace( '{{user_id}}', $user_id, $email_body );
+		return preg_replace( "/<br \\/>(\n+)?(\\s+)?<br \\/>/", "<br />", $email_body );
 	}
 
 	/**

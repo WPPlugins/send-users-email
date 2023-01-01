@@ -236,13 +236,65 @@
 													}
 													?>
                                                         style="margin-top: 8px;">
-                                                <label class="form-check-label" for="role-<?php
-												echo esc_html( $slug );
-												?>">
+                                                <label class="form-check-label"
+                                                       for="role-<?php
+												       echo esc_html( $slug );
+												       ?>">
 													<?php
 													echo esc_html( $name );
 													?>
                                                 </label>
+                                            </div>
+											<?php
+										}
+										?>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <label for="email_social_links"
+                                               class="form-label"><?php
+											echo __( 'Social Media', 'send-users-email' );
+											?></label>
+                                        <div id="emailSendRolesHelp"
+                                             class="form-text"><?php
+											echo __( 'Add link to your social media pages and this will be used on email you send to your users. Leave empty if you don\'t want it included.',
+												'send-users-email' );
+											?><br>
+                                            <span class="text-warning"><?php
+												echo __( 'Please use full URL to social media profile.',
+													'send-users-email' );
+												?></span>
+                                        </div>
+                                    </td>
+                                    <td>
+										<?php
+										foreach ( Send_Users_Email_Admin::$social as $platform ) {
+											?>
+                                            <div class="input-group mb-2">
+                                                <span class="input-group-text">
+                                                    <img src="<?php
+                                                    echo sue_get_asset_url( $platform . '.png' );
+                                                    ?>"
+                                                         alt="<?php
+                                                         echo $platform;
+                                                         ?>" title="<?php
+                                                    echo ucfirst( $platform );
+                                                    ?>" height="18">
+                                                </span>
+                                                <input type="text" class="form-control" id="<?php
+												echo $platform;
+												?>"
+                                                       name="social[<?php
+												       echo $platform;
+												       ?>]"
+                                                       value="<?php
+												       echo $social[ $platform ] ?? '';
+												       ?>"
+                                                       placeholder="<?php
+												       echo __( ucfirst( $platform ), 'send-users-email' );
+												       ?>">
                                             </div>
 											<?php
 										}
@@ -305,6 +357,7 @@
 						?></p>
                 </div>
             </div>
+
             <div class="card shadow">
                 <div class="card-body">
                     <div class="alert alert-warning shadow" role="alert">
@@ -322,6 +375,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
 
 		<?php

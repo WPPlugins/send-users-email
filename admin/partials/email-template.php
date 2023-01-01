@@ -6,6 +6,7 @@
  * @var $tagline
  * @var $email_body
  * @var $footer
+ * @var $social
  */
 ?>
 <!DOCTYPE html>
@@ -32,6 +33,11 @@
         }
 
         .sue-footer td {
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .sue-footer-social td {
             text-align: center;
             padding-top: 30px;
         }
@@ -79,6 +85,24 @@
         <tr class="sue-footer">
             <td>
 				<?php echo stripslashes_deep( $footer ); ?>
+            </td>
+        </tr>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $social ) ): ?>
+        <tr class="sue-footer-social">
+            <td>
+				<?php foreach ( Send_Users_Email_Admin::$social as $platform ): ?>
+					<?php if ( isset( $social[ $platform ] ) ): ?>
+						<?php if ( ! empty( $social[ $platform ] ) ): ?>
+                            <a href="<?php echo esc_url_raw( $social[ $platform ] ); ?>" style="text-decoration: none;">
+                                <img src="<?php echo sue_get_asset_url( $platform . '.png' ); ?>"
+                                     alt="<?php echo $platform; ?>" width="30"
+                                     style="display:inline-block;border-width:0;max-width: 35px;">
+                            </a>
+						<?php endif; ?>
+					<?php endif; ?>
+				<?php endforeach; ?>
             </td>
         </tr>
 	<?php endif; ?>

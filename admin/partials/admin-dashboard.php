@@ -2,6 +2,8 @@
     <div class="row sue-row sue-dashboard">
 
         <div class="col-sm-9">
+			<?php
+			?>
 
             <div class="card shadow">
                 <div class="card-body">
@@ -47,9 +49,6 @@
 							?>
 							<?php
 						}
-						?>
-
-						<?php
 						?>
 
                     </div>

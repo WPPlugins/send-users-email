@@ -116,9 +116,12 @@
 		<?php
 		?>
         <div class="col-sm-12 my-5 text-center">
-            <a class="btn btn-outline-success btn-lg" href="<?php echo sue_fs()->get_upgrade_url(); ?>" role="button">
-                <?php echo __( 'Upgrade to PRO', 'send-users-email' ); ?>
-            </a>
+            <a class="btn btn-outline-success btn-lg" href="<?php
+			echo sue_fs()->get_upgrade_url();
+			?>"
+               role="button"><?php
+				echo __( 'Upgrade to PRO', 'send-users-email' );
+				?></a>
         </div>
 
     </div>

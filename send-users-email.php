@@ -4,7 +4,7 @@
  * Plugin Name:       Send Users Email
  * Plugin URI:        https://sumanbhattarai.com.np
  * Description:       Easily send emails to your users. Select individual users or role to send the email.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Author:            Suman Bhattarai
  * Author URI:        https://sumanbhattarai.com.np
  * License:           GPL-2.0+
@@ -65,7 +65,7 @@ if ( function_exists( 'sue_fs' ) ) {
 	/**
 	 * Currently plugin version.
 	 */
-	define( 'SEND_USERS_EMAIL_VERSION', '1.3.0' );
+	define( 'SEND_USERS_EMAIL_VERSION', '1.3.1' );
 	/**
 	 * Currently plugin base path.
 	 */
