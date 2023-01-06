@@ -123,6 +123,11 @@
 				echo __( 'Upgrade to PRO', 'send-users-email' );
 				?></a>
         </div>
+		<?php
+		?>
+
+		<?php
+		?>
 
     </div>
 

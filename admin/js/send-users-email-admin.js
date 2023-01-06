@@ -4,7 +4,7 @@
     /* Enable tooltips */
     initializeBSTooltip();
 
-    $( document ).ajaxComplete(function( event, request, settings ) {
+    $(document).ajaxComplete(function (event, request, settings) {
         initializeBSTooltip();
     });
 
@@ -107,7 +107,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".sueUserCheck").removeAttr('checked');
-                if(res.warning !== '') {
+                if (res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -158,7 +158,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".roleCheckbox").removeAttr('checked');
-                if(res.warning !== '') {
+                if (res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -225,9 +225,6 @@
         });
 
     });
-
-
-    
 
 
     function showSpinner(show = true) {

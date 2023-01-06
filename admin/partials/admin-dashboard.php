@@ -1,6 +1,8 @@
 <div class="container-fluid">
     <div class="row sue-row sue-dashboard">
 
+		<?php
+		?>
         <div class="col-sm-9">
 			<?php
 			?>
@@ -51,6 +53,9 @@
 						}
 						?>
 
+						<?php
+						?>
+
                     </div>
                 </div>
             </div>
@@ -62,6 +67,8 @@
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 			?>
 
+			<?php
+			?>
             <div class="card shadow">
                 <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
@@ -94,6 +101,8 @@
                     </div>
                 </div>
             </div>
+			<?php
+			?>
 
         </div>
 

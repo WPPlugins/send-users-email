@@ -8,6 +8,9 @@
 						echo __( 'Send email to selected users', 'send-users-email' );
 						?></h5>
 
+					<?php
+					?>
+
                     <form action="javascript:void(0)" id="sue-users-email-form" method="post">
 
                         <div class="mb-4">
@@ -117,6 +120,9 @@
 						       echo wp_create_nonce( 'sue-email-user' );
 						       ?>"/>
 
+						<?php
+						?>
+
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="d-grid gap-2">
@@ -155,6 +161,11 @@
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 			?>
 
+			<?php
+			?>
+
+			<?php
+			?>
             <div class="card shadow">
                 <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
@@ -166,6 +177,9 @@
 						?></p>
                 </div>
             </div>
+			<?php
+			?>
+
 
 			<?php
 			// Include placeholder instructions

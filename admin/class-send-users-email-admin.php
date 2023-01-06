@@ -674,36 +674,8 @@ class Send_Users_Email_Admin {
 		$email_body = str_replace( '{{user_last_name}}', $last_name, $email_body );
 		$email_body = str_replace( '{{user_email}}', $user_email, $email_body );
 		$email_body = str_replace( '{{user_id}}', $user_id, $email_body );
-		$email_body = nl2br( $email_body );
-		// Filter out closing tags
-		$tags_with_br = [
-			'p',
-			'h1',
-			'h2',
-			'h3',
-			'h4',
-			'h5',
-			'h6',
-			'ul',
-			'ol',
-			'li',
-			'tr',
-			'th',
-			'td'
-		];
-		foreach ( $tags_with_br as $tag ) {
-			$email_body = preg_replace( "/<\\/{$tag}>(\\s+)?<br \\/>/", "</{$tag}>", $email_body );
-		}
-		// Filter out opening tags
-		$tags_with_br = [ 'table', 'tbody', 'tr' ];
-		foreach ( $tags_with_br as $tag ) {
-			$email_body = preg_replace( "/<{$tag}>(\\s+)?<br \\/>/", "<{$tag}>", $email_body );
-		}
-		$email_body = str_replace( "<hr /><br />", "<hr />", $email_body );
-		$email_body = preg_replace( "/<br \\/>(\n+)?<br \\/>/", "<br />", $email_body );
-		$email_body = preg_replace( "/<br>(\n+)?<br>/", "<br />", $email_body );
 
-		return preg_replace( "/<br \\/>(\n+)?(\\s+)?<br \\/>/", "<br />", $email_body );
+		return wpautop( $email_body );
 	}
 
 	/**
