@@ -300,7 +300,7 @@ class Send_Users_Email_Admin {
 							$user_email,
 							$user_id
 						);
-						$email_subject = $subject;
+						$email_subject = stripslashes_deep( $subject );
 						// Send email
 						$email_template = $this->email_template( $email_body, $email_style );
 						if ( ! wp_mail(
@@ -452,7 +452,7 @@ class Send_Users_Email_Admin {
 							$user_email,
 							$user_id
 						);
-						$email_subject = $subject;
+						$email_subject = stripslashes_deep( $subject );
 						// Send email
 						$email_template = $this->email_template( $email_body, $email_style );
 						if ( ! wp_mail(

@@ -302,9 +302,6 @@
                                     </td>
                                 </tr>
 
-								<?php
-								?>
-
                                 <tr>
                                     <td>
                                         <div class="spinner-border text-info sue-spinner" role="status">
@@ -358,9 +355,9 @@
                 </div>
             </div>
 
-            <div class="card shadow">
+            <div class="card shadow bg-warning bg-opacity-10">
                 <div class="card-body">
-                    <div class="alert alert-warning shadow" role="alert">
+                    <div class="alert shadow" role="alert">
                         <h5 class="text-uppercase mb-4"><?php
 							echo __( "CAUTION", 'send-users-email' );
 							?></h5>
@@ -375,10 +372,6 @@
                     </div>
                 </div>
             </div>
-
-			<?php
-			?>
-
 
         </div>
 
