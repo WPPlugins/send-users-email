@@ -1,17 +1,15 @@
 === Send Users Email ===
 Contributors: metalfreek
 Donate link: https://www.buymeacoffee.com/smnbhattarai
-Tags: email, email users, email roles, send email
+Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
-Tested up to: 6.1
+Tested up to: 6.1.1
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Send Users Email plugin helps administrators to send email to their system users either by selecting individual or roles.
-
-[Pro](https://sendusersemail.com/)
+Send Users Email provides a way to send email to all system users either by selecting individual users or user roles.
 
 == Description ==
 
@@ -20,6 +18,8 @@ Send user email allows you to easily send bulk emails by selecting individual us
 This plugin has a very simple interface with necessary features so that you can just send simple emails without having to fiddle around with tons of settings.
 
 This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that tap on `wp_mail` functions works with this plugin.
+
+[Pro](https://sendusersemail.com/)
 
 = Features =
 - Send email to users in your site
@@ -78,6 +78,10 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.3.4 =
+* Minor bug fix
+
 
 = 1.3.3 =
 * Bug fix: Single and double quote escaping fix on email subject

@@ -67,3 +67,17 @@ if ( ! function_exists( 'sue_get_asset_url' ) ) {
 		return SEND_USERS_EMAIL_PLUGIN_BASE_URL . '/assets/' . $file;
 	}
 }
+
+if ( ! function_exists( 'sue_get_date_range_interval' ) ) {
+	function sue_get_past_dates_range_interval( $interval_days = 1 ) {
+
+		$dates = [];
+
+		for ( $i = 0; $i < $interval_days; $i ++ ) {
+			$endDate = new \DateTime( "-$i days" );
+			$dates[] = $endDate->format( 'Y-m-d' );
+		}
+
+		return array_reverse( $dates );
+	}
+}

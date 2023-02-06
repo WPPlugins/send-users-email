@@ -89,7 +89,7 @@
         </tr>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $social ) ): ?>
+	<?php if ( !empty( $social ) ): ?>
         <tr class="sue-footer-social">
             <td>
 				<?php foreach ( Send_Users_Email_Admin::$social as $platform ): ?>
