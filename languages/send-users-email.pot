@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Users Email 1.3.4\n"
+"Project-Id-Version: Send Users Email 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-users-email\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-02-06T12:07:30+00:00\n"
+"POT-Creation-Date: 2023-03-01T15:37:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: send-users-email\n"
 
 #. Plugin Name of the plugin
-#: admin/class-send-users-email-admin.php:114
+#: admin/class-send-users-email-admin.php:110
 msgid "Send Users Email"
 msgstr ""
 
@@ -35,121 +35,121 @@ msgstr ""
 msgid "https://sumanbhattarai.com.np"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:115
+#: admin/class-send-users-email-admin.php:111
 msgid "Email to users"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:124
-#: admin/class-send-users-email-admin.php:125
-#: admin/partials/admin-dashboard.php:13
+#: admin/class-send-users-email-admin.php:120
+#: admin/class-send-users-email-admin.php:121
+#: admin/partials/admin-dashboard.php:7
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:132
-#: admin/class-send-users-email-admin.php:133
+#: admin/class-send-users-email-admin.php:128
+#: admin/class-send-users-email-admin.php:129
 msgid "Email Users"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:140
-#: admin/class-send-users-email-admin.php:141
+#: admin/class-send-users-email-admin.php:136
+#: admin/class-send-users-email-admin.php:137
 msgid "Email Roles"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:148
-#: admin/class-send-users-email-admin.php:149
+#: admin/class-send-users-email-admin.php:144
+#: admin/class-send-users-email-admin.php:145
 #: admin/partials/settings.php:8
 msgid "Settings"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:156
-#: admin/class-send-users-email-admin.php:157
+#: admin/class-send-users-email-admin.php:152
+#: admin/class-send-users-email-admin.php:153
 msgid "PRO Features"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:246
-#: admin/class-send-users-email-admin.php:397
+#: admin/class-send-users-email-admin.php:236
+#: admin/class-send-users-email-admin.php:388
 msgid "🚀🚀🚀 Email(s) sent successfully!"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:251
-#: admin/class-send-users-email-admin.php:402
+#: admin/class-send-users-email-admin.php:241
+#: admin/class-send-users-email-admin.php:393
 msgid "Subject is required and should be between 2 and 200 characters."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:254
-#: admin/class-send-users-email-admin.php:405
+#: admin/class-send-users-email-admin.php:245
+#: admin/class-send-users-email-admin.php:397
 msgid "Please provide email content."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:257
+#: admin/class-send-users-email-admin.php:248
 msgid "Please select users."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:408
+#: admin/class-send-users-email-admin.php:400
 msgid "Please select role(s)."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:577
+#: admin/class-send-users-email-admin.php:569
 msgid "Please provide valid image URL.."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:580
+#: admin/class-send-users-email-admin.php:572
 msgid "Please provide a bit more title."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:583
+#: admin/class-send-users-email-admin.php:575
 msgid "Please provide a bit more tagline."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:586
+#: admin/class-send-users-email-admin.php:578
 msgid "Please provide a bit more footer content."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:589
+#: admin/class-send-users-email-admin.php:582
 msgid "Please provide a bit more email from Name."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:592
+#: admin/class-send-users-email-admin.php:586
 msgid "Please provide a valid email from address."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:595
+#: admin/class-send-users-email-admin.php:590
 msgid "Please provide a valid reply to address."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:598
+#: admin/class-send-users-email-admin.php:594
 msgid "Please provide a valid positive number."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:601
+#: admin/class-send-users-email-admin.php:598
 msgid "Please provide a valid number. Can be zero or greater."
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:20
+#: admin/partials/admin-dashboard.php:14
 msgid "Total Users"
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:75
+#: admin/partials/admin-dashboard.php:65
 msgid "About"
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:78
+#: admin/partials/admin-dashboard.php:68
 msgid "Send email to users by selecting individual users or bulk send emails using roles."
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:87
+#: admin/partials/admin-dashboard.php:78
 msgid "Please don't SPAM"
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:90
+#: admin/partials/admin-dashboard.php:81
 msgid "You don't like spam, I don't like spam, nobody likes spam."
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:93
+#: admin/partials/admin-dashboard.php:84
 msgid "Please be responsible and don't spam your users."
 msgstr ""
 
-#: admin/partials/admin-dashboard.php:97
+#: admin/partials/admin-dashboard.php:88
 msgid "With great power comes great responsibility."
 msgstr ""
 
@@ -165,67 +165,67 @@ msgstr ""
 msgid "Having trouble with your email service provider due to reaching your daily or monthly limits?"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:23
+#: admin/partials/admin-pro-features.php:24
 msgid "Queue system of this plugin will send specified amount of email regularly so that you do not hit that limit."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:26
+#: admin/partials/admin-pro-features.php:28
 msgid "For example: If your hosting/email provider only allows 300 outgoing emails per day, but you are about to send 900 emails, you can configure plugin is such a way to send only 300 email per day staying below the said limit."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:29
+#: admin/partials/admin-pro-features.php:32
 msgid "These emails will be sent periodically using WordPress cron automatically. You will just have to send 900 emails once and plugin will take care of sending these emails periodically."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:43
+#: admin/partials/admin-pro-features.php:47
 msgid "Email Template"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:46
+#: admin/partials/admin-pro-features.php:50
 msgid "Are you sending same emails content over and over again?"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:49
+#: admin/partials/admin-pro-features.php:53
 msgid "Are you tired of typing same email repeatedly?"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:52
+#: admin/partials/admin-pro-features.php:56
 msgid "Pro version of Send Users Email allows you to save email template and reuse it while sending emails to your user."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:66
+#: admin/partials/admin-pro-features.php:71
 msgid "Email Styles"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:69
+#: admin/partials/admin-pro-features.php:74
 msgid "Having trouble crafting descent looking email style?"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:72
+#: admin/partials/admin-pro-features.php:77
 msgid "Send Users Email provides you with an option to use prebuild email style."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:75
+#: admin/partials/admin-pro-features.php:81
 msgid "Pro version of Send Users Email provides email style that is compatible with various screen sizes and you can choose different color scheme as per your need."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:89
+#: admin/partials/admin-pro-features.php:96
 msgid "Other features"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:92
+#: admin/partials/admin-pro-features.php:99
 msgid "Pro version of Send Users Email provides some more minor feature upgrade to make your life a bit more easier."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:96
+#: admin/partials/admin-pro-features.php:104
 msgid "Use placeholder on email subjects for more personal touch to email you send."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:99
+#: admin/partials/admin-pro-features.php:108
 msgid "A clutter-free plugin area so that you can focus on things that matter to you."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:113
+#: admin/partials/admin-pro-features.php:121
 msgid "Upgrade to PRO"
 msgstr ""
 
@@ -233,42 +233,42 @@ msgstr ""
 msgid "Send email to selected roles"
 msgstr ""
 
-#: admin/partials/roles-email.php:19
-#: admin/partials/users-email.php:19
+#: admin/partials/roles-email.php:16
+#: admin/partials/users-email.php:16
 msgid "Email Subject"
 msgstr ""
 
-#: admin/partials/roles-email.php:23
+#: admin/partials/roles-email.php:20
 msgid "Email subject here"
 msgstr ""
 
-#: admin/partials/roles-email.php:31
+#: admin/partials/roles-email.php:28
 msgid "Select Role(s)"
 msgstr ""
 
-#: admin/partials/roles-email.php:158
-#: admin/partials/users-email.php:106
+#: admin/partials/roles-email.php:157
+#: admin/partials/users-email.php:103
 msgid "Email Message"
 msgstr ""
 
-#: admin/partials/roles-email.php:183
-#: admin/partials/users-email.php:131
+#: admin/partials/roles-email.php:179
+#: admin/partials/users-email.php:125
 msgid "Send Message"
 msgstr ""
 
-#: admin/partials/roles-email.php:191
-#: admin/partials/settings.php:303
-#: admin/partials/users-email.php:139
+#: admin/partials/roles-email.php:187
+#: admin/partials/settings.php:309
+#: admin/partials/users-email.php:133
 msgid "Loading..."
 msgstr ""
 
-#: admin/partials/roles-email.php:221
-#: admin/partials/settings.php:336
-#: admin/partials/users-email.php:172
+#: admin/partials/roles-email.php:215
+#: admin/partials/settings.php:342
+#: admin/partials/users-email.php:199
 msgid "Instruction"
 msgstr ""
 
-#: admin/partials/roles-email.php:224
+#: admin/partials/roles-email.php:218
 msgid "Send email to all users belonging to selected roles."
 msgstr ""
 
@@ -280,123 +280,123 @@ msgstr ""
 msgid "Add email header logo URL here. If left blank, logo will not be used."
 msgstr ""
 
-#: admin/partials/settings.php:33
+#: admin/partials/settings.php:34
 msgid "Add your logo URL"
 msgstr ""
 
-#: admin/partials/settings.php:42
+#: admin/partials/settings.php:43
 msgid "Email Title"
 msgstr ""
 
-#: admin/partials/settings.php:46
+#: admin/partials/settings.php:47
 msgid "This value will be shown below logo image."
 msgstr ""
 
-#: admin/partials/settings.php:64
+#: admin/partials/settings.php:65
 msgid "Email Tagline"
 msgstr ""
 
-#: admin/partials/settings.php:68
+#: admin/partials/settings.php:69
 msgid "This value will be shown below email title image."
 msgstr ""
 
-#: admin/partials/settings.php:86
+#: admin/partials/settings.php:88
 msgid "Email Footer"
 msgstr ""
 
-#: admin/partials/settings.php:90
+#: admin/partials/settings.php:92
 msgid "Email footer content will be added to all emails at footer of email (supports HTML)."
 msgstr ""
 
-#: admin/partials/settings.php:99
+#: admin/partials/settings.php:102
 msgid "Email footer content"
 msgstr ""
 
-#: admin/partials/settings.php:109
+#: admin/partials/settings.php:112
 msgid "Email From/Reply-To Name"
 msgstr ""
 
-#: admin/partials/settings.php:113
+#: admin/partials/settings.php:116
 msgid "Email from/reply-to name to use in send emails."
 msgstr ""
 
-#: admin/partials/settings.php:123
+#: admin/partials/settings.php:127
 msgid "Email from Name"
 msgstr ""
 
-#: admin/partials/settings.php:133
+#: admin/partials/settings.php:137
 msgid "Email From Address"
 msgstr ""
 
-#: admin/partials/settings.php:137
+#: admin/partials/settings.php:141
 msgid "Email from address to use in send emails."
 msgstr ""
 
-#: admin/partials/settings.php:155
+#: admin/partials/settings.php:159
 msgid "Reply To Address"
 msgstr ""
 
-#: admin/partials/settings.php:159
+#: admin/partials/settings.php:163
 msgid "Reply To address to use."
 msgstr ""
 
-#: admin/partials/settings.php:177
+#: admin/partials/settings.php:181
 msgid "Email Template Style"
 msgstr ""
 
-#: admin/partials/settings.php:181
+#: admin/partials/settings.php:185
 msgid "Add your custom CSS style to email template. These style will be applied on top of default style."
 msgstr ""
 
-#: admin/partials/settings.php:200
+#: admin/partials/settings.php:205
 msgid "Roles"
 msgstr ""
 
-#: admin/partials/settings.php:204
+#: admin/partials/settings.php:209
 msgid "Select role(s) that has access to send emails. Administrators by default has this access."
 msgstr ""
 
-#: admin/partials/settings.php:207
+#: admin/partials/settings.php:213
 msgid "Be careful that only intended users have this access."
 msgstr ""
 
-#: admin/partials/settings.php:251
+#: admin/partials/settings.php:258
 msgid "Social Media"
 msgstr ""
 
-#: admin/partials/settings.php:255
+#: admin/partials/settings.php:262
 msgid "Add link to your social media pages and this will be used on email you send to your users. Leave empty if you don't want it included."
 msgstr ""
 
-#: admin/partials/settings.php:258
+#: admin/partials/settings.php:266
 msgid "Please use full URL to social media profile."
 msgstr ""
 
-#: admin/partials/settings.php:313
+#: admin/partials/settings.php:319
 msgid "Save Settings"
 msgstr ""
 
-#: admin/partials/settings.php:339
+#: admin/partials/settings.php:345
 msgid "Please configure email settings before sending emails."
 msgstr ""
 
-#: admin/partials/settings.php:342
+#: admin/partials/settings.php:348
 msgid "If the settings fields are left blank, the corresponding section will not be added to email."
 msgstr ""
 
-#: admin/partials/settings.php:345
+#: admin/partials/settings.php:352
 msgid "Example: If you leave logo setting blank, no logo will be added to outgoing emails."
 msgstr ""
 
-#: admin/partials/settings.php:354
+#: admin/partials/settings.php:362
 msgid "CAUTION"
 msgstr ""
 
-#: admin/partials/settings.php:357
+#: admin/partials/settings.php:365
 msgid "Email from Name and Email from Address can be overwritten by other plugins."
 msgstr ""
 
-#: admin/partials/settings.php:360
+#: admin/partials/settings.php:369
 msgid "If from Name and from Email set here is not working, please make sure that other plugins are not overriding."
 msgstr ""
 
@@ -408,27 +408,27 @@ msgstr ""
 msgid "You can use following placeholder to replace user detail on email."
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:9
+#: admin/partials/templates/placeholder-instruction.php:10
 msgid "Use this placeholder to display user ID."
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:15
+#: admin/partials/templates/placeholder-instruction.php:16
 msgid "Use this placeholder to display username"
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:21
+#: admin/partials/templates/placeholder-instruction.php:22
 msgid "Use this placeholder to display user display name"
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:27
+#: admin/partials/templates/placeholder-instruction.php:28
 msgid "Use this placeholder to display user first name"
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:33
+#: admin/partials/templates/placeholder-instruction.php:34
 msgid "Use this placeholder to display user last name"
 msgstr ""
 
-#: admin/partials/templates/placeholder-instruction.php:39
+#: admin/partials/templates/placeholder-instruction.php:40
 msgid "Use this placeholder to display user email"
 msgstr ""
 
@@ -436,43 +436,47 @@ msgstr ""
 msgid "Send email to selected users"
 msgstr ""
 
-#: admin/partials/users-email.php:23
+#: admin/partials/users-email.php:20
 msgid "Email subject here."
 msgstr ""
 
-#: admin/partials/users-email.php:32
+#: admin/partials/users-email.php:29
 msgid "Select Users"
 msgstr ""
 
-#: admin/partials/users-email.php:40
+#: admin/partials/users-email.php:37
 msgid "Filter users using user ID range"
 msgstr ""
 
-#: admin/partials/users-email.php:44
+#: admin/partials/users-email.php:41
 msgid "Minimum ID"
 msgstr ""
 
-#: admin/partials/users-email.php:48
+#: admin/partials/users-email.php:45
 msgid "Maximum ID"
 msgstr ""
 
-#: admin/partials/users-email.php:60
+#: admin/partials/users-email.php:57
 msgid "ID"
 msgstr ""
 
-#: admin/partials/users-email.php:63
+#: admin/partials/users-email.php:60
 msgid "Username"
 msgstr ""
 
-#: admin/partials/users-email.php:66
+#: admin/partials/users-email.php:63
 msgid "Email"
 msgstr ""
 
-#: admin/partials/users-email.php:69
+#: admin/partials/users-email.php:66
 msgid "Display Name"
 msgstr ""
 
-#: admin/partials/users-email.php:175
+#: admin/partials/users-email.php:161
+msgid "Hide columns"
+msgstr ""
+
+#: admin/partials/users-email.php:202
 msgid "Send email to individual users by selecting them from the user list."
 msgstr ""
 

@@ -34,7 +34,7 @@
         "order": [[1, "asc"]]
     });
 
-    /* </fs_premium_only> */
+    /* User email page - hide columns on user table - start */
     // Set hidden column on load
     var sueUserTblColsToHide = localStorage.getItem('sueUserTblColsToHide');
     if (sueUserTblColsToHide) {
@@ -62,7 +62,7 @@
         });
         localStorage.setItem('sueUserTblColsToHide', sueUserTblColsToHide);
     });
-    /* </fs_premium_only> */
+    /* User email page - hide columns on user table - end */
 
     // Event listener to the two range filtering inputs to redraw on input
     $('#minID, #maxID').keyup(function () {

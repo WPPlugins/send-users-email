@@ -157,6 +157,44 @@
 
             <div class="card shadow">
                 <div class="card-body">
+                    <h5 class="card-title text-uppercase mb-4"><?php
+						echo __( 'Hide columns', 'send-users-email' );
+						?></h5>
+					<?php
+					$columns = [
+						1 => 'id',
+						2 => 'username',
+						3 => 'email',
+						4 => 'display_name',
+					];
+					?>
+					<?php
+					foreach ( $columns as $i => $column ) {
+						?>
+                        <div class="form-check">
+                            <input data-column="<?php
+							echo $i;
+							?>" class="form-check-input hideUserColumn" type="checkbox" value="<?php
+							echo $i;
+							?>" id="<?php
+							echo $i . $column;
+							?>">
+                            <label class="form-check-label" for="<?php
+							echo $i . $column;
+							?>" style="margin-top: -25px;">
+								<?php
+								echo ucwords( str_replace( '_', ' ', $column ) );
+								?>
+                            </label>
+                        </div>
+						<?php
+					}
+					?>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
 						echo __( 'Instruction', 'send-users-email' );
 						?></h5>
