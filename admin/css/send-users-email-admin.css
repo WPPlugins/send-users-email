@@ -36,8 +36,3 @@ label {
 .sue-dashboard .badge {
     font-size: 1.1em;
 }
-
-li#toplevel_page_send-users-email ul.wp-submenu-wrap > li:last-child a {
-    font-weight: bold !important;
-    color: #00ff00 !important;
-}

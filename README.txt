@@ -3,9 +3,9 @@ Contributors: metalfreek
 Donate link: https://www.buymeacoffee.com/smnbhattarai
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
-Tested up to: 6.1.1
+Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,12 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.3.6 =
+* Freemius SDK update
+* User Email page, add render slow warning if there are many users
+* Minor bug fixes
+
 
 = 1.3.5 =
 * Added ability to hide table columns on user email page

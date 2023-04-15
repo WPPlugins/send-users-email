@@ -176,6 +176,8 @@ class Send_Users_Email_Admin {
 	 * Handle Email send selecting users
 	 */
 	public function users_email() {
+		$users       = count_users();
+		$total_users = $users['total_users'];
 		// Get system users
 		$templates  = [];
 		$blog_users = get_users( array(
@@ -258,7 +260,7 @@ class Send_Users_Email_Admin {
 				Send_Users_Email_cleanup::cleanupUserEmailProgress();
 
 				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
-					$user_id             = get_current_user_id();
+					$current_user_id     = get_current_user_id();
 					$total_email_send    = 0;
 					$total_email_to_send = count( $users );
 					$total_failed_email  = 0;
@@ -266,9 +268,9 @@ class Send_Users_Email_Admin {
 					if ( ! $options ) {
 						update_option( 'sue_send_users_email', [] );
 					}
-					$options                                                  = get_option( 'sue_send_users_email' );
-					$options[ 'email_users_total_email_send_' . $user_id ]    = $total_email_send;
-					$options[ 'email_users_total_email_to_send_' . $user_id ] = $total_email_to_send;
+					$options                                                          = get_option( 'sue_send_users_email' );
+					$options[ 'email_users_total_email_send_' . $current_user_id ]    = $total_email_send;
+					$options[ 'email_users_total_email_to_send_' . $current_user_id ] = $total_email_to_send;
 					update_option( 'sue_send_users_email', $options );
 					$user_details = get_users( [
 						'include' => $users,
@@ -314,7 +316,7 @@ class Send_Users_Email_Admin {
 						$email_body     = '';
 						$email_template = '';
 						$total_email_send ++;
-						$options[ 'email_users_total_email_send_' . $user_id ] = $total_email_send;
+						$options[ 'email_users_total_email_send_' . $current_user_id ] = $total_email_send;
 						update_option( 'sue_send_users_email', $options );
 					}
 					// Cleanup email progress record
@@ -355,7 +357,7 @@ class Send_Users_Email_Admin {
 				$options             = get_option( 'sue_send_users_email' );
 				$total_email_send    = $options[ 'email_users_total_email_send_' . $user_id ];
 				$total_email_to_send = $options[ 'email_users_total_email_to_send_' . $user_id ];
-				$progress            = floor( $total_email_send / $total_email_to_send * 100 );
+				$progress            = ( $total_email_to_send ? floor( $total_email_send / $total_email_to_send * 100 ) : 0 );
 				wp_send_json( array(
 					'progress' => $progress,
 				), 200 );
@@ -410,7 +412,7 @@ class Send_Users_Email_Admin {
 				Send_Users_Email_cleanup::cleanupRoleEmailProgress();
 
 				if ( current_user_can( SEND_USERS_EMAIL_SEND_MAIL_CAPABILITY ) ) {
-					$user_id             = get_current_user_id();
+					$current_user_id     = get_current_user_id();
 					$total_email_send    = 0;
 					$total_failed_email  = 0;
 					$user_details        = get_users( array(
@@ -427,9 +429,9 @@ class Send_Users_Email_Admin {
 					if ( ! $options ) {
 						update_option( 'sue_send_users_email', [] );
 					}
-					$options                                                  = get_option( 'sue_send_users_email' );
-					$options[ 'email_roles_total_email_send_' . $user_id ]    = $total_email_send;
-					$options[ 'email_roles_total_email_to_send_' . $user_id ] = $total_email_to_send;
+					$options                                                          = get_option( 'sue_send_users_email' );
+					$options[ 'email_roles_total_email_send_' . $current_user_id ]    = $total_email_send;
+					$options[ 'email_roles_total_email_to_send_' . $current_user_id ] = $total_email_to_send;
 					update_option( 'sue_send_users_email', $options );
 					// Email header setup
 					$headers = $this->get_email_headers();
@@ -466,7 +468,7 @@ class Send_Users_Email_Admin {
 						$email_body     = '';
 						$email_template = '';
 						$total_email_send ++;
-						$options[ 'email_roles_total_email_send_' . $user_id ] = $total_email_send;
+						$options[ 'email_roles_total_email_send_' . $current_user_id ] = $total_email_send;
 						update_option( 'sue_send_users_email', $options );
 					}
 					// Cleanup email progress record
@@ -507,7 +509,7 @@ class Send_Users_Email_Admin {
 				$options             = get_option( 'sue_send_users_email' );
 				$total_email_send    = $options[ 'email_roles_total_email_send_' . $user_id ];
 				$total_email_to_send = $options[ 'email_roles_total_email_to_send_' . $user_id ];
-				$progress            = floor( $total_email_send / $total_email_to_send * 100 );
+				$progress            = ( $total_email_to_send ? floor( $total_email_send / $total_email_to_send * 100 ) : 0 );
 				wp_send_json( array(
 					'progress' => $progress,
 				), 200 );
@@ -713,6 +715,28 @@ class Send_Users_Email_Admin {
 			}
 
 		}
+		// Temporarily cleanup script for user progress bug
+
+		if ( get_option( 'sue_db_version' ) != SEND_USERS_EMAIL_VERSION ) {
+			$options     = get_option( 'sue_send_users_email' );
+			$optionsKeys = [
+				'email_users_email_send_start_',
+				'email_users_total_email_send_',
+				'email_users_total_email_to_send_',
+				'email_roles_email_send_start_',
+				'email_roles_total_email_send_',
+				'email_roles_total_email_to_send_'
+			];
+			foreach ( $options as $key => $value ) {
+				foreach ( $optionsKeys as $options_key ) {
+					if ( strpos( $key, $options_key ) === 0 ) {
+						unset( $options[ $key ] );
+					}
+				}
+			}
+			update_option( 'sue_send_users_email', $options );
+		}
+
 	}
 
 }

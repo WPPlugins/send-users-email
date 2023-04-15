@@ -4,7 +4,7 @@
     /* Enable tooltips */
     initializeBSTooltip();
 
-    $(document).ajaxComplete(function (event, request, settings) {
+    $( document ).ajaxComplete(function( event, request, settings ) {
         initializeBSTooltip();
     });
 
@@ -31,7 +31,8 @@
         "scrollY": "330px",
         "scrollCollapse": true,
         "paging": false,
-        "order": [[1, "asc"]]
+        "order": [[1, "asc"]],
+        "orderClasses": false,
     });
 
     /* User email page - hide columns on user table - start */
@@ -107,7 +108,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".sueUserCheck").removeAttr('checked');
-                if (res.warning !== '') {
+                if(res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -158,7 +159,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".roleCheckbox").removeAttr('checked');
-                if (res.warning !== '') {
+                if(res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -225,6 +226,9 @@
         });
 
     });
+
+
+    
 
 
     function showSpinner(show = true) {

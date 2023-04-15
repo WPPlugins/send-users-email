@@ -8,6 +8,22 @@
 						echo __( 'Send email to selected users', 'send-users-email' );
 						?></h5>
 
+					<?php
+
+					if ( $total_users > 6000 ) {
+						?>
+                        <div class="alert alert-danger" role="alert">
+							<?php
+							echo __( 'You have high number of users in the system so this page might take some time to load all users. Please consider using Role Email instead.',
+								'send-users-email' );
+							?>
+                        </div>
+						<?php
+					}
+
+					?>
+
+
                     <form action="javascript:void(0)" id="sue-users-email-form" method="post">
 
                         <div class="mb-4">
