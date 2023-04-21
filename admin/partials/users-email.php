@@ -8,6 +8,7 @@
 						echo __( 'Send email to selected users', 'send-users-email' );
 						?></h5>
 
+
 					<?php
 
 					if ( $total_users > 6000 ) {
@@ -133,6 +134,7 @@
 						       echo wp_create_nonce( 'sue-email-user' );
 						       ?>"/>
 
+
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="d-grid gap-2">
@@ -220,6 +222,7 @@
 						?></p>
                 </div>
             </div>
+
 
 			<?php
 			// Include placeholder instructions

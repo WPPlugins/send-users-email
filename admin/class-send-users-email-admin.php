@@ -716,27 +716,33 @@ class Send_Users_Email_Admin {
 
 		}
 		// Temporarily cleanup script for user progress bug
+		if ( get_option( 'sue_db_version' ) ) {
 
-		if ( get_option( 'sue_db_version' ) != SEND_USERS_EMAIL_VERSION ) {
-			$options     = get_option( 'sue_send_users_email' );
-			$optionsKeys = [
-				'email_users_email_send_start_',
-				'email_users_total_email_send_',
-				'email_users_total_email_to_send_',
-				'email_roles_email_send_start_',
-				'email_roles_total_email_send_',
-				'email_roles_total_email_to_send_'
-			];
-			foreach ( $options as $key => $value ) {
-				foreach ( $optionsKeys as $options_key ) {
-					if ( strpos( $key, $options_key ) === 0 ) {
-						unset( $options[ $key ] );
+			if ( get_option( 'sue_db_version' ) != SEND_USERS_EMAIL_VERSION ) {
+				$options     = get_option( 'sue_send_users_email' );
+				$optionsKeys = [
+					'email_users_email_send_start_',
+					'email_users_total_email_send_',
+					'email_users_total_email_to_send_',
+					'email_roles_email_send_start_',
+					'email_roles_total_email_send_',
+					'email_roles_total_email_to_send_'
+				];
+
+				if ( is_array( $options ) ) {
+					foreach ( $options as $key => $value ) {
+						foreach ( $optionsKeys as $options_key ) {
+							if ( strpos( $key, $options_key ) === 0 ) {
+								unset( $options[ $key ] );
+							}
+						}
 					}
+					update_option( 'sue_send_users_email', $options );
 				}
-			}
-			update_option( 'sue_send_users_email', $options );
-		}
 
+			}
+
+		}
 	}
 
 }

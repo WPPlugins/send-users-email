@@ -3,6 +3,7 @@
 
         <div class="col-sm-9">
 
+
             <div class="card shadow">
                 <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
@@ -49,9 +50,11 @@
 						}
 						?>
 
+
                     </div>
                 </div>
             </div>
+
 
         </div>
 
@@ -93,6 +96,7 @@
                     </div>
                 </div>
             </div>
+
 
         </div>
 

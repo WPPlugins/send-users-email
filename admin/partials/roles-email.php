@@ -8,6 +8,7 @@
 						echo __( 'Send email to selected roles', 'send-users-email' );
 						?></h5>
 
+
                     <form action="javascript:void(0)" id="sue-roles-email-form" method="post">
 
                         <div class="mb-4">
@@ -171,6 +172,7 @@
 						       echo wp_create_nonce( 'sue-email-user' );
 						       ?>"/>
 
+
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="d-grid gap-2">
@@ -219,6 +221,7 @@
 						?></p>
                 </div>
             </div>
+
 
 			<?php
 			// Include placeholder instructions
