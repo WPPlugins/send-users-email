@@ -9,6 +9,21 @@
 						?></h5>
 
 
+					<?php
+
+					if ( ini_get( 'max_execution_time' ) <= 60 ) {
+						?>
+                        <div class="alert alert-danger" role="alert">
+							<?php
+							echo __( 'Your PHP max execution time is less than 60 seconds. Please consider increasing this limit if you are trying to send email to lots of users at once.',
+								'send-users-email' );
+							?>
+                        </div>
+						<?php
+					}
+
+					?>
+
                     <form action="javascript:void(0)" id="sue-roles-email-form" method="post">
 
                         <div class="mb-4">

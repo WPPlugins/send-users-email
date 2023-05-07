@@ -10,7 +10,7 @@
 						echo __( 'Dashboard', 'send-users-email' );
 						?></h5>
                     <div class="row">
-                        <div class="col-sm-3">
+                        <div class="col-sm-4">
                             <div class="card shadow">
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase"><?php
@@ -30,7 +30,7 @@
 
 							if ( $total > 0 ) {
 								?>
-                                <div class="col-sm-3">
+                                <div class="col-sm-4">
                                     <div class="card shadow">
                                         <div class="card-body">
                                             <h5 class="card-title text-uppercase"><?php
@@ -64,17 +64,25 @@
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 			?>
 
-            <div class="card shadow">
-                <div class="card-body">
-                    <h5 class="card-title text-uppercase"><?php
-						echo __( 'About', 'send-users-email' );
-						?></h5>
-                    <p class="card-text"><?php
-						echo __( 'Send email to users by selecting individual users or bulk send emails using roles.',
-							'send-users-email' );
-						?></p>
+			<?php
+
+			if ( rand( 1, 4 ) == 2 ) {
+				?>
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title text-uppercase"><?php
+							echo __( 'About', 'send-users-email' );
+							?></h5>
+                        <p class="card-text"><?php
+							echo __( 'Send email to users by selecting individual users or bulk send emails using roles.',
+								'send-users-email' );
+							?></p>
+                    </div>
                 </div>
-            </div>
+				<?php
+			}
+
+			?>
 
             <div class="card shadow">
                 <div class="card-body">

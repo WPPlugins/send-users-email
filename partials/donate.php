@@ -1,6 +1,6 @@
 	<?php 
 
-if ( rand( 1, 4 ) == 2 ) {
+if ( rand( 1, 6 ) == 2 ) {
     ?>
         <div class="card shadow">
             <div class="card-body">
