@@ -89,7 +89,7 @@
 											?></label>
                                         <div id="footerHelp"
                                              class="form-text"><?php
-											echo __( 'Email footer content will be added to all emails at footer of email (supports HTML).',
+											echo __( 'Email footer content will be added to all emails at footer of email (supports HTML). Please use full https links for maximum compatibility among email clients.',
 												'send-users-email' );
 											?></div>
                                     </td>
@@ -302,6 +302,8 @@
                                     </td>
                                 </tr>
 
+								<?php
+								?>
 
                                 <tr>
                                     <td>
@@ -374,6 +376,8 @@
                 </div>
             </div>
 
+			<?php
+			?>
 
 
         </div>

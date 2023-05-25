@@ -8,6 +8,8 @@
 						echo __( 'Send email to selected users', 'send-users-email' );
 						?></h5>
 
+					<?php
+					?>
 
 					<?php
 
@@ -23,22 +25,6 @@
 					}
 
 					?>
-
-					<?php
-
-					if ( ini_get( 'max_execution_time' ) <= 60 ) {
-						?>
-                        <div class="alert alert-danger" role="alert">
-							<?php
-							echo __( 'Your PHP max execution time is less than 60 seconds. Please consider increasing this limit if you are trying to send email to lots of users at once.',
-								'send-users-email' );
-							?>
-                        </div>
-						<?php
-					}
-
-					?>
-
 
                     <form action="javascript:void(0)" id="sue-users-email-form" method="post">
 
@@ -149,6 +135,8 @@
 						       echo wp_create_nonce( 'sue-email-user' );
 						       ?>"/>
 
+						<?php
+						?>
 
                         <div class="row">
                             <div class="col-md-3">
@@ -186,6 +174,10 @@
 
 			<?php
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
+			?>
+
+			<?php
+			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/warnings.php';
 			?>
 
             <div class="card shadow">
@@ -226,6 +218,8 @@
                 </div>
             </div>
 
+			<?php
+			?>
             <div class="card shadow">
                 <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
@@ -237,7 +231,8 @@
 						?></p>
                 </div>
             </div>
-
+			<?php
+			?>
 
 
 			<?php

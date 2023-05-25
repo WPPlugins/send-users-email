@@ -81,3 +81,25 @@ if ( ! function_exists( 'sue_get_date_range_interval' ) ) {
 		return array_reverse( $dates );
 	}
 }
+
+if ( ! function_exists( 'sue_get_email_theme_scheme' ) ) {
+	function sue_get_email_theme_scheme() {
+
+		return [
+			'default',
+			'blue',
+			'green',
+			'pink',
+			'purple',
+			'red',
+			'yellow',
+		];
+	}
+}
+
+if ( ! function_exists( 'sue_remove_caption_shortcode' ) ) {
+	function sue_remove_caption_shortcode( $content ) {
+
+		return preg_replace( '%(\[caption\b[^\]]*\](.*?)(\[\/caption]))%', '$2', $content );
+	}
+}
