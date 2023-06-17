@@ -103,3 +103,73 @@ if ( ! function_exists( 'sue_remove_caption_shortcode' ) ) {
 		return preg_replace( '%(\[caption\b[^\]]*\](.*?)(\[\/caption]))%', '$2', $content );
 	}
 }
+
+if ( ! function_exists( 'sue_log_path' ) ) {
+	function sue_log_path( $filename = null ) {
+		$dirDetails  = wp_upload_dir();
+		$uploads_dir = trailingslashit( $dirDetails['basedir'] );
+
+		// check if directory exists and if not create it
+		if ( ! file_exists( $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' ) ) {
+			mkdir( $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email', 0755 );
+		}
+
+		$path = $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' . DIRECTORY_SEPARATOR;
+		if ( $filename ) {
+			$path .= $filename;
+		}
+
+		return $path;
+	}
+}
+
+if ( ! function_exists( 'sue_bytes_to_mb' ) ) {
+	function sue_bytes_to_mb( $size = 0 ) {
+		return number_format( $size / ( 1024 * 1024 ), 2 );
+	}
+}
+
+if ( ! function_exists( 'sue_log_wp_mail_failed_error' ) ) {
+	function sue_log_wp_mail_failed_error( $message ) {
+		$file = sue_log_path( 'error.log' );
+		if ( ! file_exists( $file ) ) {
+			$handle = fopen( $file, 'w' );
+			fclose( $handle );
+		}
+		file_put_contents( $file, $message, FILE_APPEND );
+	}
+}
+
+if ( ! function_exists( 'sue_log_sent_emails' ) ) {
+	function sue_log_sent_emails( $user_email, $email_subject, $email_body, $via = 'user' ) {
+		$filename = 'email-log-' . date( 'Y-m-d' ) . '.log';
+		$file     = sue_log_path( $filename );
+		if ( ! file_exists( $file ) ) {
+			$handle = fopen( $file, 'w' );
+			fclose( $handle );
+		}
+
+		$message = '[' . date( 'Y-m-d h:i:s' ) . ']';
+		$message .= ' EMAIL SENT';
+		$message .= ' | ADDRESS: ' . $user_email;
+		$message .= ' | SUBJECT: ' . trim( preg_replace( '/\s+/', ' ', $email_subject ) );
+		$message .= ' | VIA: ' . $via;
+		$message .= ' | CONTENT: ' . preg_replace( "/[\r\n]+/", "\n", strip_tags( $email_body ) );
+
+		file_put_contents( $file, $message, FILE_APPEND );
+	}
+}
+
+if ( ! function_exists( 'sue_remove_non_email_log_filename' ) ) {
+	function sue_remove_non_email_log_filename( $fileLists ) {
+		// Remove other file names except email log files from array
+		foreach ( $fileLists as $key => $fileList ) {
+			// remove any other non log email file
+			if ( strpos( $fileList, 'email-log' ) !== 0 || substr( $fileList, - 4 ) != '.log' ) {
+				unset( $fileLists[ $key ] );
+			}
+		}
+
+		return $fileLists;
+	}
+}

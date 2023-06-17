@@ -4,7 +4,7 @@
     /* Enable tooltips */
     initializeBSTooltip();
 
-    $( document ).ajaxComplete(function( event, request, settings ) {
+    $(document).ajaxComplete(function (event, request, settings) {
         initializeBSTooltip();
     });
 
@@ -108,7 +108,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".sueUserCheck").removeAttr('checked');
-                if(res.warning !== '') {
+                if (res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -159,7 +159,7 @@
             if (res.success === true) {
                 showToast(res.message);
                 $(".roleCheckbox").removeAttr('checked');
-                if(res.warning !== '') {
+                if (res.warning !== '') {
                     showWarningToast(res.warning);
                 }
             }
@@ -195,7 +195,7 @@
     });
 
 
-    // Role email send ajax process
+    // Settings save send ajax process
     $("#sue-settings-form").submit(function () {
         $(".error-msg").remove();
         $(".is-invalid").removeClass("is-invalid");
@@ -225,6 +225,39 @@
             showSpinner(false);
         });
 
+    });
+
+    // Process view email log request
+    $("#sue_view_email_log_file").change(function () {
+        console.log($(this).val());
+        if ($(this).val() != 0) {
+            $("#sue-view-log-btn").removeAttr('disabled');
+        } else {
+            $("#sue-view-log-btn").attr('disabled', 'disabled');
+        }
+    });
+
+    $("#sue-view-email-log").submit(function () {
+        $("#sue-view-log-btn").attr('disabled', 'disabled');
+        $("#emailLogTextAreaContainer").css('display', 'none');
+        var postData = $(this).serialize();
+        postData += "&action=sue_view_email_log_ajax&param=sue_view_email_log";
+        $.post(ajaxurl, postData, function (res) {
+            if (res.success === true) {
+                $("#email_log_view_area").text(res.message);
+                $("#logFileSize").text('Log file size: ' + res.filesize + ' MB. Please note that logged content is stripped down version and does not contain any HTML tags.');
+            }
+        }).fail(function (res) {
+            if (res.responseJSON !== undefined) {
+                if (res.responseJSON.errors != null) {
+                    alert('Oops! Something went wrong.');
+                }
+            }
+            alert('Oops! Something went wrong.');
+        }).always(function () {
+            $("#sue-view-log-btn").removeAttr('disabled');
+            $("#emailLogTextAreaContainer").css('display', 'block');
+        });
     });
 
 

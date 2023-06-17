@@ -41,6 +41,24 @@
             text-align: center;
             padding-top: 30px;
         }
+
+        .aligncenter {
+            display: block;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .alignleft {
+            float: left;
+            margin-inline-start: 0;
+            margin-inline-end: 2em;
+        }
+
+        .alignright {
+            float: right;
+            margin-inline-start: 2em;
+            margin-inline-end: 0;
+        }
     </style>
 
 	<?php if ( $styles ): ?>
@@ -89,7 +107,7 @@
         </tr>
 	<?php endif; ?>
 
-	<?php if ( !empty( $social ) ): ?>
+	<?php if ( ! empty( $social ) ): ?>
         <tr class="sue-footer-social">
             <td>
 				<?php foreach ( Send_Users_Email_Admin::$social as $platform ): ?>

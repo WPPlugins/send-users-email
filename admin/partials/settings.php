@@ -279,9 +279,10 @@
                                                     ?>"
                                                          alt="<?php
                                                          echo $platform;
-                                                         ?>" title="<?php
-                                                    echo ucfirst( $platform );
-                                                    ?>" height="18">
+                                                         ?>"
+                                                         title="<?php
+                                                         echo ucfirst( $platform );
+                                                         ?>" height="18">
                                                 </span>
                                                 <input type="text" class="form-control" id="<?php
 												echo $platform;
@@ -302,8 +303,6 @@
                                     </td>
                                 </tr>
 
-								<?php
-								?>
 
                                 <tr>
                                     <td>
@@ -376,8 +375,6 @@
                 </div>
             </div>
 
-			<?php
-			?>
 
 
         </div>

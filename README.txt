@@ -5,7 +5,7 @@ Tags: email users, email subscribers, email system users, send email, email all 
 Requires at least: 5.7
 Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,8 @@ This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that
 - Placeholder in email to personalize message
 - Ability to add style to your email using CSS
 - Ability to add social icon links to emails
+- Logs error if any when attempting to send email
+- Logs content of sent emails for 15 days
 
 = Pro only Features =
 - All feature of free version
@@ -35,6 +37,9 @@ This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that
 - Email templates (Sending same text email over and over again? Save it once and reuse it with ease. Save your time)
 - Email styles (Don't know how to style email? Pro version has well crafted email with various color schemes)
 - Placeholder on email subject
+- Ability to set default email style
+- Ability to set if queue should be used by default
+- Logs content of sent emails for 90 days (can be adjusted in settings)
 - Clutter free UI
 
 == Installation ==
@@ -78,6 +83,13 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.4.0 =
+* Added feature to log error if wp_mail fails to send email
+* Added feature to log sent email of last 15 days
+* Bug fix: Email content image alignment not working fixed
+* Freemius SDK update
+
 
 = 1.3.9 =
 * Validation added to check if Email from/reply to email and name are set

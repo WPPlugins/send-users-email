@@ -1,11 +1,8 @@
 <div class="container-fluid">
     <div class="row sue-row sue-dashboard">
 
-		<?php
-		?>
         <div class="col-sm-9">
-			<?php
-			?>
+
 
             <div class="card shadow">
                 <div class="card-body">
@@ -13,7 +10,7 @@
 						echo __( 'Dashboard', 'send-users-email' );
 						?></h5>
                     <div class="row">
-                        <div class="col-sm-3">
+                        <div class="col-sm-4">
                             <div class="card shadow">
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase"><?php
@@ -33,7 +30,7 @@
 
 							if ( $total > 0 ) {
 								?>
-                                <div class="col-sm-3">
+                                <div class="col-sm-4">
                                     <div class="card shadow">
                                         <div class="card-body">
                                             <h5 class="card-title text-uppercase"><?php
@@ -53,22 +50,16 @@
 						}
 						?>
 
-						<?php
-						?>
 
                     </div>
                 </div>
             </div>
 
-			<?php
-			?>
 
             <div class="row">
-                <div class="col-sm-12">
-                    <div class="alert alert-info text-center" role="alert">
-						<?php
-						echo __( 'Follow us for important plugin updates and tips', 'send-users-email' );
-						?> <br><br>
+                <div class="col-sm-11"></div>
+                <div class="col-sm-1">
+                    <div class="alert text-center" role="alert">
                         <a href="https://www.facebook.com/profile.php?id=100092426149421" target="_blank">
                             <img src="<?php
 							echo sue_get_asset_url( 'facebook.png' );
@@ -86,8 +77,6 @@
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 			?>
 
-			<?php
-			?>
 			<?php
 
 			if ( rand( 1, 4 ) == 2 ) {
@@ -128,8 +117,7 @@
                     </div>
                 </div>
             </div>
-			<?php
-			?>
+
 
         </div>
 
