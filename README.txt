@@ -3,9 +3,9 @@ Contributors: metalfreek
 Donate link: https://www.buymeacoffee.com/smnbhattarai
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,11 @@ Please post your issue/question/suggestion/request to support forum. I will try 
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.4.2 =
+* Freemius SDK update
+* WordPress compatibility check with version 6.3
+
 
 = 1.4.1 =
 * Freemius SDK update

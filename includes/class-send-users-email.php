@@ -17,7 +17,7 @@ class Send_Users_Email
         if ( defined( 'SEND_USERS_EMAIL_VERSION' ) ) {
             $this->version = SEND_USERS_EMAIL_VERSION;
         } else {
-            $this->version = '1.4.1';
+            $this->version = '1.4.2';
         }
         
         $this->plugin_name = 'send-users-email';
@@ -72,6 +72,8 @@ class Send_Users_Email
         $this->loader->add_action( "wp_mail_failed", $plugin_admin, 'handle_wp_mail_failed_action' );
         // Delete error log request handling
         $this->loader->add_action( 'admin_init', $plugin_admin, 'delete_error_log' );
+        // Delete all queued emails
+        $this->loader->add_action( 'admin_init', $plugin_admin, 'delete_all_queued_emails' );
         // Email log view request
         $this->loader->add_action( 'wp_ajax_sue_view_email_log_ajax', $plugin_admin, 'handle_ajax_view_email_log' );
         // Check admin capability when plugin initialize

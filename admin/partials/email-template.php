@@ -10,7 +10,7 @@
  */
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="auto">
 <head>
     <title><?php bloginfo( 'name' ); ?></title>
     <meta charset="UTF-8"/>
