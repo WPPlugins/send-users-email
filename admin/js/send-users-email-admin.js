@@ -229,7 +229,6 @@
 
     // Process view email log request
     $("#sue_view_email_log_file").change(function () {
-        console.log($(this).val());
         if ($(this).val() != 0) {
             $("#sue-view-log-btn").removeAttr('disabled');
         } else {

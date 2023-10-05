@@ -105,6 +105,10 @@
 								'send-users-email' );
 							?></li>
                         <li class="list-group-item"><?php
+							echo __( 'Ability to send queued email at later date. Schedule email to be send in the future.',
+								'send-users-email' );
+							?></li>
+                        <li class="list-group-item"><?php
 							echo __( 'A clutter-free plugin area so that you can focus on things that matter to you.',
 								'send-users-email' );
 							?></li>
