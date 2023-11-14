@@ -24,6 +24,16 @@ class Send_Users_Email_cleanup
     
     public static function cleanErrorLogFile()
     {
+        $errorLogFileName = sue_get_error_log_filename();
+        
+        if ( $errorLogFileName ) {
+            $file = sue_log_path( $errorLogFileName );
+            if ( file_exists( $file ) ) {
+                unlink( $file );
+            }
+        }
+        
+        // Temporary code --- old log file cleanup
         $file = sue_log_path( 'error.log' );
         if ( file_exists( $file ) ) {
             unlink( $file );
@@ -32,10 +42,11 @@ class Send_Users_Email_cleanup
     
     public static function cleanEmailLogFiles()
     {
+        $errorLogFileName = sue_get_error_log_filename();
         $emailLogFiles = array_diff( scandir( sue_log_path() ), array(
             '..',
             '.',
-            'error.log',
+            $errorLogFileName,
             '.htaccess'
         ) );
         $emailLogFiles = sue_remove_non_email_log_filename( $emailLogFiles );

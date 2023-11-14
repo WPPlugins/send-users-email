@@ -8,6 +8,8 @@
 						echo __( 'Send email to selected users', 'send-users-email' );
 						?></h5>
 
+					<?php
+					?>
 
 					<?php
 
@@ -133,6 +135,8 @@
 						       echo wp_create_nonce( 'sue-email-user' );
 						       ?>"/>
 
+						<?php
+						?>
 
                         <div class="row">
                             <div class="col-md-3">
@@ -216,6 +220,8 @@
                 </div>
             </div>
 
+			<?php
+			?>
             <div class="card shadow">
                 <div class="card-body">
                     <h5 class="card-title text-uppercase"><?php
@@ -227,6 +233,9 @@
 						?></p>
                 </div>
             </div>
+			<?php
+			?>
+
 
 			<?php
 			// Include placeholder instructions

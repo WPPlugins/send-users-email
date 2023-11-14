@@ -1,8 +1,11 @@
 <div class="container-fluid">
     <div class="row sue-row sue-dashboard">
 
+		<?php
+		?>
         <div class="col-sm-9">
-
+			<?php
+			?>
 
             <div class="card shadow">
                 <div class="card-body">
@@ -50,11 +53,15 @@
 						}
 						?>
 
+						<?php
+						?>
 
                     </div>
                 </div>
             </div>
 
+			<?php
+			?>
 
             <div class="row">
                 <div class="col-sm-11"></div>
@@ -77,6 +84,8 @@
 			require_once SEND_USERS_EMAIL_PLUGIN_BASE_PATH . '/partials/donate.php';
 			?>
 
+			<?php
+			?>
 			<?php
 
 			if ( rand( 1, 4 ) == 2 ) {
@@ -117,7 +126,8 @@
                     </div>
                 </div>
             </div>
-
+			<?php
+			?>
 
         </div>
 

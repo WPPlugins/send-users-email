@@ -131,12 +131,13 @@ if ( ! function_exists( 'sue_bytes_to_mb' ) ) {
 
 if ( ! function_exists( 'sue_log_wp_mail_failed_error' ) ) {
 	function sue_log_wp_mail_failed_error( $message ) {
-		$file = sue_log_path( 'error.log' );
-		if ( ! file_exists( $file ) ) {
-			$handle = fopen( $file, 'w' );
+		$errorLogFileName = sue_get_error_log_filename();
+		if ( ! $errorLogFileName ) {
+			$errorLogFileName = strtolower( wp_generate_password( 8, false ) . '-error.log' );
+			$handle           = fopen( sue_log_path( $errorLogFileName ), 'w' );
 			fclose( $handle );
 		}
-		file_put_contents( $file, $message, FILE_APPEND );
+		file_put_contents( sue_log_path( $errorLogFileName ), $message, FILE_APPEND );
 	}
 }
 
@@ -151,7 +152,7 @@ if ( ! function_exists( 'sue_log_sent_emails' ) ) {
 
 		$message = '[' . date( 'Y-m-d h:i:s' ) . ']';
 		$message .= ' EMAIL SENT';
-		$message .= ' | ADDRESS: ' . $user_email;
+		$message .= ' | ADDRESS: ' . sue_obscure_text( $user_email, 3 );
 		$message .= ' | SUBJECT: ' . trim( preg_replace( '/\s+/', ' ', $email_subject ) );
 		$message .= ' | VIA: ' . $via;
 		$message .= ' | CONTENT: ' . preg_replace( "/[\r\n]+/", "\n", strip_tags( $email_body ) );
@@ -171,5 +172,31 @@ if ( ! function_exists( 'sue_remove_non_email_log_filename' ) ) {
 		}
 
 		return $fileLists;
+	}
+}
+
+if ( ! function_exists( 'sue_get_error_log_filename' ) ) {
+	function sue_get_error_log_filename() {
+		$logFolderFiles = scandir( sue_log_path() );
+		foreach ( $logFolderFiles as $key => $log_folder_file ) {
+			if ( strpos( $log_folder_file, '-error.log' ) !== false ) {
+				return $log_folder_file;
+			}
+		}
+
+		return false;
+	}
+}
+
+if ( ! function_exists( 'sue_obscure_text' ) ) {
+	function sue_obscure_text( $string, $frequency = 2 ) {
+		$length = strlen( $string );
+		for ( $i = 0; $i < $length; $i ++ ) {
+			if ( $i != 0 && $i % $frequency == 0 ) {
+				$string = substr_replace( $string, '*', $i, 1 );
+			}
+		}
+
+		return $string;
 	}
 }

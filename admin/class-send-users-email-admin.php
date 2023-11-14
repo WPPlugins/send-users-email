@@ -248,11 +248,12 @@ class Send_Users_Email_Admin
         $errorLogSize = 0;
         $errorFileSizeMB = 0;
         $errorFileMaxSizeLimit = 8;
+        $errorLogFileName = sue_get_error_log_filename();
         
-        if ( file_exists( sue_log_path( 'error.log' ) ) ) {
-            $errorLogSize = filesize( sue_log_path( 'error.log' ) );
+        if ( $errorLogFileName && file_exists( sue_log_path( $errorLogFileName ) ) ) {
+            $errorLogSize = filesize( sue_log_path( $errorLogFileName ) );
             $errorFileSizeMB = sue_bytes_to_mb( $errorLogSize );
-            $errorLog = file_get_contents( sue_log_path( 'error.log' ) );
+            $errorLog = file_get_contents( sue_log_path( $errorLogFileName ) );
         }
         
         // Delete old log files
@@ -261,7 +262,7 @@ class Send_Users_Email_Admin
         $emailLogFiles = array_diff( scandir( sue_log_path() ), array(
             '..',
             '.',
-            'error.log',
+            $errorLogFileName,
             '.htaccess'
         ) );
         $emailLogFiles = sue_remove_non_email_log_filename( $emailLogFiles );
@@ -848,7 +849,7 @@ class Send_Users_Email_Admin
                 $message .= ' | ' . $smtp_error;
             }
             if ( $to ) {
-                $message .= ' | To: ' . $to;
+                $message .= ' | To: ' . sue_obscure_text( $to );
             }
             if ( $subject ) {
                 $message .= ' | Subject: ' . strip_tags( $subject );
