@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Send Users Email 1.4.4\n"
+"Project-Id-Version: Send Users Email 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/send-users-email\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-11-14T08:17:43+00:00\n"
+"POT-Creation-Date: 2023-12-04T08:03:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: send-users-email\n"
 
 #. Plugin Name of the plugin
-#: admin/class-send-users-email-admin.php:87
+#: admin/class-send-users-email-admin.php:107
 msgid "Send Users Email"
 msgstr ""
 
@@ -35,134 +35,170 @@ msgstr ""
 msgid "https://sumanbhattarai.com.np"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:88
-msgid "Email to users"
+#: admin/class-send-users-email-admin.php:108
+msgid "Email to Users"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:97
-#: admin/class-send-users-email-admin.php:98
+#: admin/class-send-users-email-admin.php:117
+#: admin/class-send-users-email-admin.php:118
 #: admin/partials/admin-dashboard.php:14
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:106
-#: admin/class-send-users-email-admin.php:107
+#: admin/class-send-users-email-admin.php:126
+#: admin/class-send-users-email-admin.php:127
 msgid "Email Users"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:115
-#: admin/class-send-users-email-admin.php:116
+#: admin/class-send-users-email-admin.php:135
+#: admin/class-send-users-email-admin.php:136
 msgid "Email Roles"
-msgstr ""
-
-#: admin/class-send-users-email-admin.php:124
-#: admin/class-send-users-email-admin.php:125
-#: admin/partials/admin-pro-features.php:97
-#: admin/partials/settings.php:7
-msgid "Settings"
-msgstr ""
-
-#: admin/class-send-users-email-admin.php:137
-#: admin/class-send-users-email-admin.php:138
-msgid "Email Templates"
 msgstr ""
 
 #: admin/class-send-users-email-admin.php:146
 #: admin/class-send-users-email-admin.php:147
+msgid "Email Groups"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:157
+#: admin/class-send-users-email-admin.php:158
+#: admin/partials/admin-pro-features.php:114
+#: admin/partials/settings.php:7
+msgid "Settings"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:169
+#: admin/class-send-users-email-admin.php:170
+msgid "Email Templates"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:178
+#: admin/class-send-users-email-admin.php:179
+#: admin/partials/user-groups.php:88
+msgid "User Groups"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:187
+#: admin/class-send-users-email-admin.php:188
 msgid "Email Queue"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:156
-#: admin/class-send-users-email-admin.php:157
+#: admin/class-send-users-email-admin.php:197
+#: admin/class-send-users-email-admin.php:198
 msgid "PRO Features"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:166
-#: admin/class-send-users-email-admin.php:167
+#: admin/class-send-users-email-admin.php:207
+#: admin/class-send-users-email-admin.php:208
 msgid "Email & Error Log"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:307
-#: admin/class-send-users-email-admin.php:502
+#: admin/class-send-users-email-admin.php:347
+#: admin/class-send-users-email-admin.php:542
+#: admin/class-send-users-email-admin.php:1756
 msgid "🚀🚀🚀 Email(s) sent successfully!"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:322
-#: admin/class-send-users-email-admin.php:517
-#: admin/class-send-users-email-admin.php:1176
+#: admin/class-send-users-email-admin.php:362
+#: admin/class-send-users-email-admin.php:557
+#: admin/class-send-users-email-admin.php:1213
+#: admin/class-send-users-email-admin.php:1766
 msgid "Subject is required and should be between 2 and 200 characters."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:327
-#: admin/class-send-users-email-admin.php:522
-#: admin/class-send-users-email-admin.php:1181
+#: admin/class-send-users-email-admin.php:367
+#: admin/class-send-users-email-admin.php:562
+#: admin/class-send-users-email-admin.php:1218
+#: admin/class-send-users-email-admin.php:1771
 msgid "Please provide email content."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:331
+#: admin/class-send-users-email-admin.php:371
 msgid "Please select users."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:410
-#: admin/class-send-users-email-admin.php:607
+#: admin/class-send-users-email-admin.php:450
+#: admin/class-send-users-email-admin.php:647
+#: admin/class-send-users-email-admin.php:1863
 msgid "🚀🚀🚀 Email(s) added to Queue!"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:526
+#: admin/class-send-users-email-admin.php:566
 msgid "Please select role(s)."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:790
+#: admin/class-send-users-email-admin.php:829
 msgid "Please provide valid image URL.."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:794
+#: admin/class-send-users-email-admin.php:833
 msgid "Please provide a bit more title."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:798
+#: admin/class-send-users-email-admin.php:837
 msgid "Please provide a bit more tagline."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:802
+#: admin/class-send-users-email-admin.php:841
 msgid "Please provide a bit more footer content."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:807
+#: admin/class-send-users-email-admin.php:846
 msgid "Please provide a bit more email from Name."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:812
+#: admin/class-send-users-email-admin.php:851
 msgid "Please provide a valid email from address."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:817
+#: admin/class-send-users-email-admin.php:856
 msgid "Please provide a valid reply to address."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:822
-#: admin/class-send-users-email-admin.php:842
+#: admin/class-send-users-email-admin.php:861
+#: admin/class-send-users-email-admin.php:881
 msgid "Please provide a valid positive number."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:827
+#: admin/class-send-users-email-admin.php:866
 msgid "Please provide a valid number. Can be zero or greater."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:832
-#: admin/class-send-users-email-admin.php:837
+#: admin/class-send-users-email-admin.php:871
+#: admin/class-send-users-email-admin.php:876
 msgid "Please provide a valid email from name."
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:1201
+#: admin/class-send-users-email-admin.php:1238
 msgid "Email template updated successfully!"
 msgstr ""
 
-#: admin/class-send-users-email-admin.php:1209
+#: admin/class-send-users-email-admin.php:1246
 msgid "Email template created successfully!"
 msgstr ""
 
+#: admin/class-send-users-email-admin.php:1621
+msgid "Group name is required and should be between 2 and 200 characters."
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:1626
+msgid "Please select user for the group."
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:1645
+msgid "User group updated successfully!"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:1652
+msgid "User group created successfully!"
+msgstr ""
+
+#: admin/class-send-users-email-admin.php:1775
+msgid "Please select group(s)."
+msgstr ""
+
 #: admin/partials/admin-dashboard.php:19
+#: admin/partials/user-groups.php:94
 msgid "Total Users"
 msgstr ""
 
@@ -230,92 +266,112 @@ msgstr ""
 msgid "Pro version of Send Users Email allows you to save email template and reuse it while sending emails to your user."
 msgstr ""
 
+#: admin/partials/admin-pro-features.php:46
+msgid "User Group"
+msgstr ""
+
 #: admin/partials/admin-pro-features.php:47
-msgid "Email Styles"
+msgid "Choosing individual users or sending email to role is not cutting it for you?"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:48
-msgid "Having trouble crafting descent looking email style?"
+#: admin/partials/admin-pro-features.php:49
+msgid "Plugin support creation of User group."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:50
-msgid "Send Users Email provides you with an option to use prebuild email style."
+#: admin/partials/admin-pro-features.php:51
+msgid "Easily add users to a group and send emails to all users in the group at once."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:52
-msgid "Pro version of Send Users Email provides email style that is compatible with various screen sizes and you can choose different color scheme as per your need."
-msgstr ""
-
-#: admin/partials/admin-pro-features.php:63
-msgid "Other features"
+#: admin/partials/admin-pro-features.php:53
+msgid "You can use queue system while send emails to group as well."
 msgstr ""
 
 #: admin/partials/admin-pro-features.php:64
-msgid "Pro version of Send Users Email provides some more minor feature upgrade to make your life a bit more easier."
+msgid "Email Styles"
+msgstr ""
+
+#: admin/partials/admin-pro-features.php:65
+msgid "Having trouble crafting descent looking email style?"
 msgstr ""
 
 #: admin/partials/admin-pro-features.php:67
-msgid "Use placeholder on email subjects for more personal touch to email you send."
+msgid "Send Users Email provides you with an option to use prebuild email style."
 msgstr ""
 
 #: admin/partials/admin-pro-features.php:69
+msgid "Pro version of Send Users Email provides email style that is compatible with various screen sizes and you can choose different color scheme as per your need."
+msgstr ""
+
+#: admin/partials/admin-pro-features.php:80
+msgid "Other features"
+msgstr ""
+
+#: admin/partials/admin-pro-features.php:81
+msgid "Pro version of Send Users Email provides some more minor feature upgrade to make your life a bit more easier."
+msgstr ""
+
+#: admin/partials/admin-pro-features.php:84
+msgid "Use placeholder on email subjects for more personal touch to email you send."
+msgstr ""
+
+#: admin/partials/admin-pro-features.php:86
 msgid "Ability to send queued email at later date. Schedule email to be send in the future."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:71
+#: admin/partials/admin-pro-features.php:88
 msgid "A clutter-free plugin area so that you can focus on things that matter to you."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:85
+#: admin/partials/admin-pro-features.php:102
 msgid "Upgrade to PRO"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:99
+#: admin/partials/admin-pro-features.php:116
 msgid "Outgoing email rate"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:101
+#: admin/partials/admin-pro-features.php:118
 msgid "This option determines number of emails sent every five minutes. By default only one email is sent every five minutes."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:104
+#: admin/partials/admin-pro-features.php:121
 msgid "Queued email are sent using WordPress cron. WordPress cron is not true cron and depends on visitors of your site. If your site has low visitor volume, cron might not run every five minutes. Read more about WP Cron "
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:109
+#: admin/partials/admin-pro-features.php:126
 #: admin/partials/settings.php:246
 msgid "Delete sent emails"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:111
+#: admin/partials/admin-pro-features.php:128
 msgid "Its better if you periodically delete emails send via queue. By default sent emails are not deleted. You should set days here after which sent email are deleted automatically."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:122
+#: admin/partials/admin-pro-features.php:139
 msgid "Template and Queue"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:124
+#: admin/partials/admin-pro-features.php:141
 msgid "You can create email template so that you don't have to write same email over a ndover again"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:126
+#: admin/partials/admin-pro-features.php:143
 msgid "You can create template from"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:129
+#: admin/partials/admin-pro-features.php:146
 msgid "You can queue emails by selecting the Add to Queue."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:140
+#: admin/partials/admin-pro-features.php:157
 msgid "Purple theme email style"
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:142
+#: admin/partials/admin-pro-features.php:159
 msgid "You can choose to use prebuild email styles with various color scheme."
 msgstr ""
 
-#: admin/partials/admin-pro-features.php:144
+#: admin/partials/admin-pro-features.php:161
 msgid "Available color scheme includes Blue, Green, Pink, Purple, Red and Yellow."
 msgstr ""
 
@@ -324,6 +380,7 @@ msgid "Add Template"
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:21
+#: admin/partials/groups-email.php:17
 #: admin/partials/roles-email.php:22
 #: admin/partials/users-email.php:29
 msgid "Email Subject"
@@ -341,12 +398,14 @@ msgid "You can use placeholder on subject."
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:30
+#: admin/partials/groups-email.php:107
 #: admin/partials/roles-email.php:99
 #: admin/partials/users-email.php:87
 msgid "Email Message"
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:42
+#: admin/partials/user-groups.php:41
 msgid "Is Active?"
 msgstr ""
 
@@ -371,12 +430,15 @@ msgid "Only Role Email"
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:67
+#: admin/partials/user-groups.php:56
 msgid "Save"
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:74
+#: admin/partials/groups-email.php:136
 #: admin/partials/roles-email.php:132
 #: admin/partials/settings.php:354
+#: admin/partials/user-groups.php:63
 #: admin/partials/users-email.php:120
 msgid "Loading..."
 msgstr ""
@@ -390,6 +452,7 @@ msgstr ""
 #: admin/partials/email-queue.php:99
 #: admin/partials/email-queue.php:128
 #: admin/partials/email-queue.php:142
+#: admin/partials/user-groups.php:92
 #: admin/partials/users-email.php:63
 msgid "ID"
 msgstr ""
@@ -403,6 +466,7 @@ msgid "Subject"
 msgstr ""
 
 #: admin/partials/email-premade-templates.php:103
+#: admin/partials/user-groups.php:95
 msgid "Action"
 msgstr ""
 
@@ -441,7 +505,7 @@ msgstr ""
 #: admin/partials/email-queue.php:103
 #: admin/partials/email-queue.php:132
 #: admin/partials/email-queue.php:146
-msgid "Role"
+msgid "Role/Group"
 msgstr ""
 
 #: admin/partials/email-queue.php:91
@@ -512,6 +576,33 @@ msgstr ""
 msgid "Error log file size is "
 msgstr ""
 
+#: admin/partials/groups-email.php:7
+msgid "Send email to user groups"
+msgstr ""
+
+#: admin/partials/groups-email.php:20
+msgid "Email subject here. You can use placeholder on subject."
+msgstr ""
+
+#: admin/partials/groups-email.php:26
+msgid "Select Group(s)"
+msgstr ""
+
+#: admin/partials/groups-email.php:32
+msgid "Please create a group first from User Groups menu."
+msgstr ""
+
+#: admin/partials/groups-email.php:57
+#: admin/partials/groups-email.php:90
+msgid "users"
+msgstr ""
+
+#: admin/partials/groups-email.php:129
+#: admin/partials/roles-email.php:125
+#: admin/partials/users-email.php:113
+msgid "Send Message"
+msgstr ""
+
 #: admin/partials/roles-email.php:7
 msgid "Send email to selected roles"
 msgstr ""
@@ -522,11 +613,6 @@ msgstr ""
 
 #: admin/partials/roles-email.php:31
 msgid "Select Role(s)"
-msgstr ""
-
-#: admin/partials/roles-email.php:125
-#: admin/partials/users-email.php:113
-msgid "Send Message"
 msgstr ""
 
 #: admin/partials/roles-email.php:164
@@ -794,6 +880,30 @@ msgstr ""
 msgid "Use this placeholder to display user email"
 msgstr ""
 
+#: admin/partials/user-groups.php:13
+msgid "Add User Group"
+msgstr ""
+
+#: admin/partials/user-groups.php:21
+msgid "User Group Name"
+msgstr ""
+
+#: admin/partials/user-groups.php:23
+msgid "User group name here."
+msgstr ""
+
+#: admin/partials/user-groups.php:30
+msgid "Input user's first name, last name, username or email."
+msgstr ""
+
+#: admin/partials/user-groups.php:43
+msgid "Only active group will show up in group selection section while sending emails"
+msgstr ""
+
+#: admin/partials/user-groups.php:93
+msgid "Group Name"
+msgstr ""
+
 #: admin/partials/users-email.php:7
 msgid "Send email to selected users"
 msgstr ""
@@ -847,11 +957,23 @@ msgid "Upgrade Now!"
 msgstr ""
 
 #: partials/donate.php:36
+msgid "Show plugin some"
+msgstr ""
+
+#: partials/donate.php:36
 msgid "Love"
+msgstr ""
+
+#: partials/donate.php:37
+msgid "by giving"
 msgstr ""
 
 #: partials/donate.php:38
 msgid "Five Star"
+msgstr ""
+
+#: partials/donate.php:40
+msgid "review"
 msgstr ""
 
 #: partials/toast.php:6

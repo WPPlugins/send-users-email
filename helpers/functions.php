@@ -114,6 +114,12 @@ if ( ! function_exists( 'sue_log_path' ) ) {
 			mkdir( $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email', 0755 );
 		}
 
+		// Create an index file to prevent directory browsing
+		$file = $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' . DIRECTORY_SEPARATOR . 'index.php';
+		if ( ! file_exists( $file ) ) {
+			file_put_contents( $file, '' );
+		}
+
 		$path = $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' . DIRECTORY_SEPARATOR;
 		if ( $filename ) {
 			$path .= $filename;

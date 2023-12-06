@@ -1,11 +1,8 @@
 <div class="container-fluid">
     <div class="row sue-row sue-dashboard">
 
-		<?php
-		?>
         <div class="col-sm-9">
-			<?php
-			?>
+
 
             <div class="card shadow">
                 <div class="card-body">
@@ -53,15 +50,11 @@
 						}
 						?>
 
-						<?php
-						?>
 
                     </div>
                 </div>
             </div>
 
-			<?php
-			?>
 
             <div class="row">
                 <div class="col-sm-11"></div>
@@ -85,10 +78,8 @@
 			?>
 
 			<?php
-			?>
-			<?php
 
-			if ( rand( 1, 4 ) == 2 ) {
+			if ( rand( 1, 3 ) == 1 ) {
 				?>
                 <div class="card shadow">
                     <div class="card-body">
@@ -126,8 +117,7 @@
                     </div>
                 </div>
             </div>
-			<?php
-			?>
+
 
         </div>
 

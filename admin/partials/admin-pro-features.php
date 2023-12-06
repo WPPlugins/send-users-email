@@ -7,7 +7,7 @@
 				?></h2>
         </div>
 
-        <div class="col-sm-3">
+        <div class="col-sm-4">
             <div class="card shadow">
                 <img src="<?php
 				echo sue_get_asset_url( 'queue.png' );
@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        <div class="col-sm-3">
+        <div class="col-sm-4">
             <div class="card shadow">
                 <img src="<?php
 				echo sue_get_asset_url( 'template.png' );
@@ -60,7 +60,34 @@
             </div>
         </div>
 
-        <div class="col-sm-3">
+        <div class="col-sm-4">
+            <div class="card shadow">
+                <img src="<?php
+				echo sue_get_asset_url( 'queue.png' );
+				?>" class="card-img-top" alt="Queue">
+                <div class="card-body" style="text-align: justify;">
+                    <h5 class="card-title text-uppercase"><?php
+						echo __( 'User Group', 'send-users-email' );
+						?></h5>
+                    <p class="card-text"><?php
+						echo __( 'Choosing individual users or sending email to role is not cutting it for you?',
+							'send-users-email' );
+						?></p>
+                    <p class="card-text"><?php
+						echo __( 'Plugin support creation of User group.', 'send-users-email' );
+						?></p>
+                    <p class="card-text"><?php
+						echo __( 'Easily add users to a group and send emails to all users in the group at once.',
+							'send-users-email' );
+						?></p>
+                    <p class="card-text"><?php
+						echo __( 'You can use queue system while send emails to group as well.', 'send-users-email' );
+						?></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
             <div class="card shadow">
                 <img src="<?php
 				echo sue_get_asset_url( 'email_style.png' );
@@ -85,7 +112,7 @@
             </div>
         </div>
 
-        <div class="col-sm-3">
+        <div class="col-sm-4">
             <div class="card shadow">
                 <img src="<?php
 				echo sue_get_asset_url( 'placeholder.png' );
@@ -117,8 +144,6 @@
             </div>
         </div>
 
-		<?php
-		?>
         <div class="col-sm-12 my-5 text-center">
             <a class="btn btn-outline-success btn-lg" href="<?php
 			echo sue_fs()->get_upgrade_url();
@@ -127,11 +152,7 @@
 				echo __( 'Upgrade to PRO', 'send-users-email' );
 				?></a>
         </div>
-		<?php
-		?>
 
-		<?php
-		?>
 
     </div>
 

@@ -1,11 +1,11 @@
 === Send Users Email ===
 Contributors: metalfreek
-Donate link: https://www.buymeacoffee.com/smnbhattarai
+Donate link: https://sendusersemail.com
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
 Tested up to: 6.4.1
 Requires PHP: 7.4
-Stable tag: 1.4.4
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that
 - All feature of free version
 - Email queue system (slowly send emails so that you stay within your email provider limit and improve delivery)
 - Queue email scheduling (Add emails to queue to be sent at a later dates)
+- User group (Create group and add users to them so that you can send email to these users)
 - Email templates (Sending same text email over and over again? Save it once and reuse it with ease. Save your time)
 - Email styles (Don't know how to style email? Pro version has well crafted email with various color schemes)
 - Placeholder on email subject
@@ -88,6 +89,11 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.5.0 (2023-12-06) =
+* Freemius SDK update
+* Bug fixes
+
 
 = 1.4.4 (2023-11-14) =
 * Bug fixes

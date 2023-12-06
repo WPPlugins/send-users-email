@@ -22,6 +22,16 @@ class Send_Users_Email_cleanup
         update_option( 'sue_send_users_email', $options );
     }
     
+    public static function cleanupGroupEmailProgress()
+    {
+        $options = get_option( 'sue_send_users_email' );
+        $user_id = get_current_user_id();
+        unset( $options['email_groups_email_send_start_' . $user_id] );
+        unset( $options['email_groups_total_email_send_' . $user_id] );
+        unset( $options['email_groups_total_email_to_send_' . $user_id] );
+        update_option( 'sue_send_users_email', $options );
+    }
+    
     public static function cleanErrorLogFile()
     {
         $errorLogFileName = sue_get_error_log_filename();
