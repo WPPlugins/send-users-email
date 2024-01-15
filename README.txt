@@ -5,7 +5,7 @@ Tags: email users, email subscribers, email system users, send email, email all 
 Requires at least: 5.7
 Tested up to: 6.4.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,10 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 3. Send email by selecting roles
 
 == Changelog ==
+
+= 1.5.1 (2024-01-15) =
+* Freemius SDK update
+
 
 = 1.5.0 (2023-12-06) =
 * Freemius SDK update

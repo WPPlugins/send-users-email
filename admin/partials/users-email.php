@@ -228,7 +228,6 @@
                 </div>
             </div>
 
-
 			<?php
 			// Include placeholder instructions
 			require plugin_dir_path( __FILE__ ) . 'templates/placeholder-instruction.php';
