@@ -11,7 +11,7 @@
 
 					<?php
 
-					if ( $total_users > 6000 ) {
+					if ( $total_users > 5000 ) {
 						?>
                         <div class="alert alert-danger" role="alert">
 							<?php
@@ -227,6 +227,8 @@
 						?></p>
                 </div>
             </div>
+
+
 
 			<?php
 			// Include placeholder instructions

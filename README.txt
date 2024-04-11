@@ -3,9 +3,9 @@ Contributors: metalfreek
 Donate link: https://sendusersemail.com
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
-Tested up to: 6.4.1
+Tested up to: 6.5.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,7 +77,6 @@ Since, processing is happening immediately, low `max execution time` in PHP sett
 
 Please post your issue/question/suggestion/request to support forum. I will try and address it as soon as possible.
 
-
 = Is there a way to try out the plugin before I install it on my website? =
 
 Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https://tastewp.org/plugins/send-users-email/). Please note that this service doesn't allow outgoing email so you will just be trying out the interface and general idea of the features.
@@ -90,14 +89,16 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 
 == Changelog ==
 
-= 1.5.1 (2024-01-15) =
+= 1.5.2 (2024-04-11) =
+* Bug fixes
 * Freemius SDK update
 
+= 1.5.1 (2024-01-15) =
+* Freemius SDK update
 
 = 1.5.0 (2023-12-06) =
 * Freemius SDK update
 * Bug fixes
-
 
 = 1.4.4 (2023-11-14) =
 * Bug fixes
@@ -107,11 +108,9 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 = 1.4.3 (2023-10-05) =
 * Officially support PHP 8.0 (should work on higher version as well but not fully tested yet)
 
-
 = 1.4.2 (2023-09-05) =
 * Freemius SDK update
 * WordPress compatibility check with version 6.3
-
 
 = 1.4.1 (2023-07-05) =
 * Freemius SDK update
@@ -122,20 +121,17 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 * Bug fix: Email content image alignment not working fixed
 * Freemius SDK update
 
-
 = 1.3.9 (2023-05-10) =
 * Validation added to check if Email from/reply to email and name are set
 * Max execution time warning relocated
 * Bug fixes: Caption shortcode removed from mail content
 * Freemius SDK update
 
-
 = 1.3.8 (2023-04-23) =
 * Cleanup user interface
 * Max execution time warning added
 * Freemius SDK update
 * Minor bug fixes
-
 
 = 1.3.7 (2023-04-21) =
 * Freemius SDK update
@@ -146,15 +142,12 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 * User Email page, add render slow warning if there are many users
 * Minor bug fixes
 
-
 = 1.3.5 (2023-03-01) =
 * Added ability to hide table columns on user email page
 * Minor bug fixes
 
-
 = 1.3.4 (2023-02-06) =
 * Minor bug fix
-
 
 = 1.3.3 (2023-01-11) =
 * Bug fix: Single and double quote escaping fix on email subject
@@ -167,16 +160,13 @@ Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https:
 * Feature to add Social media link on email template
 * Bug fix: New line to break tag addition
 
-
 = 1.3.0 (2022-12-21) =
 * UX improvement
 * Minor bug fixes
 
-
 = 1.2.1 (2022-12-10) =
 * UX improvement for error/success message
 * user_id placeholder added
-
 
 = 1.2.0 (2022-12-06) =
 * Pro Version release

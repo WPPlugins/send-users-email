@@ -120,6 +120,12 @@ if ( ! function_exists( 'sue_log_path' ) ) {
 			file_put_contents( $file, '' );
 		}
 
+		// Create .htaccess file to prevent direct file access
+		$file = $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' . DIRECTORY_SEPARATOR . '.htaccess';
+		if ( ! file_exists( $file ) ) {
+			file_put_contents( $file, 'deny from all' );
+		}
+
 		$path = $uploads_dir . DIRECTORY_SEPARATOR . 'send-users-email' . DIRECTORY_SEPARATOR;
 		if ( $filename ) {
 			$path .= $filename;
