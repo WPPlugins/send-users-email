@@ -3,10 +3,8 @@
 /**
  * Fired during plugin activation.
  */
-class Send_Users_Email_Activator
-{
-    public static function activate()
-    {
+class Send_Users_Email_Activator {
+    public static function activate() {
         // Add email send capability to administrator
         $role = get_role( 'administrator' );
         if ( $role ) {

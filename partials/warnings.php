@@ -1,6 +1,6 @@
 <?php
 
-if ( ini_get( 'max_execution_time' ) <= 120 ) {
+if ( ini_get( 'max_execution_time' ) <= 60 ) {
 	?>
     <div class="card shadow">
         <div class="card-body">

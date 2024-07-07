@@ -10,8 +10,7 @@
 
 
 					<?php
-
-					if ( $total_users > 5000 ) {
+					if ( $total_users > 6000 ) {
 						?>
                         <div class="alert alert-danger" role="alert">
 							<?php
@@ -21,7 +20,6 @@
                         </div>
 						<?php
 					}
-
 					?>
 
                     <form action="javascript:void(0)" id="sue-users-email-form" method="post">

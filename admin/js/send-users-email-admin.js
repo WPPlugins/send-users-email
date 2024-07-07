@@ -83,7 +83,7 @@
 
 
     // Initialise tinymce
-    $("#sue-user-email-btn, #sue-roles-email-btn, #sue-email-premade-templates-btn").mousedown(function () {
+    $("#sue-user-email-btn, #sue-roles-email-btn, #sue-group-email-btn, #sue-email-premade-templates-btn").mousedown(function () {
         tinyMCE.triggerSave();
     });
 

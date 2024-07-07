@@ -27,7 +27,6 @@
 						foreach ( $users['avail_roles'] as $role => $total ) {
 							?>
 							<?php
-
 							if ( $total > 0 ) {
 								?>
                                 <div class="col-sm-4">
@@ -44,7 +43,6 @@
                                 </div>
 								<?php
 							}
-
 							?>
 							<?php
 						}
@@ -78,7 +76,6 @@
 			?>
 
 			<?php
-
 			if ( rand( 1, 3 ) == 1 ) {
 				?>
                 <div class="card shadow">
@@ -94,7 +91,6 @@
                 </div>
 				<?php
 			}
-
 			?>
 
             <div class="card shadow">

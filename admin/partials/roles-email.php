@@ -38,11 +38,9 @@
 											foreach ( $roles as $slug => $user_count ) {
 												?>
 												<?php
-
 												if ( $user_count ) {
 													?>
 													<?php
-
 													if ( $roles_count % 2 == 0 ) {
 														?>
                                                         <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -73,11 +71,9 @@
                                                         </li>
 														<?php
 													}
-
 													?>
 													<?php
 												}
-
 												?>
 												<?php
 												$roles_count ++;
@@ -97,11 +93,9 @@
 											foreach ( $roles as $slug => $user_count ) {
 												?>
 												<?php
-
 												if ( $user_count ) {
 													?>
 													<?php
-
 													if ( $roles_count % 2 == 1 ) {
 														?>
                                                         <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -133,11 +127,9 @@
 
 														<?php
 													}
-
 													?>
 													<?php
 												}
-
 												?>
 												<?php
 												$roles_count ++;

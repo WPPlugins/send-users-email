@@ -4,7 +4,7 @@
  * Plugin Name:       Send Users Email
  * Plugin URI:        https://sendusersemail.com/
  * Description:       Easily send emails to your users. Select individual users or role to send email.
- * Version:           1.5.2
+ * Version:           1.5.3
  * Author:            Suman Bhattarai
  * Author URI:        https://sumanbhattarai.com.np
  * License:           GPL-2.0+
@@ -17,18 +17,14 @@
 if ( !defined( 'WPINC' ) ) {
     die;
 }
-
 if ( function_exists( 'sue_fs' ) ) {
     sue_fs()->set_basename( false, __FILE__ );
 } else {
     // DO NOT REMOVE THIS IF, IT IS ESSENTIAL FOR THE `function_exists` CALL ABOVE TO PROPERLY WORK.
-    
     if ( !function_exists( 'sue_fs' ) ) {
         // Create a helper function for easy SDK access.
-        function sue_fs()
-        {
-            global  $sue_fs ;
-            
+        function sue_fs() {
+            global $sue_fs;
             if ( !isset( $sue_fs ) ) {
                 // Include Freemius SDK.
                 require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
@@ -43,30 +39,28 @@ if ( function_exists( 'sue_fs' ) ) {
                     'has_addons'     => false,
                     'has_paid_plans' => true,
                     'trial'          => array(
-                    'days'               => 14,
-                    'is_require_payment' => true,
-                ),
+                        'days'               => 14,
+                        'is_require_payment' => true,
+                    ),
                     'menu'           => array(
-                    'first-path' => 'plugins.php',
-                    'support'    => false,
-                ),
+                        'first-path' => 'plugins.php',
+                        'support'    => false,
+                    ),
                     'is_live'        => true,
                 ) );
             }
-            
             return $sue_fs;
         }
-        
+
         // Init Freemius.
         sue_fs();
         // Signal that SDK was initiated.
         do_action( 'sue_fs_loaded' );
     }
-    
     /**
      * Currently plugin version.
      */
-    define( 'SEND_USERS_EMAIL_VERSION', '1.5.2' );
+    define( 'SEND_USERS_EMAIL_VERSION', '1.5.3' );
     /**
      * Currently plugin base path.
      */
@@ -82,21 +76,19 @@ if ( function_exists( 'sue_fs' ) ) {
     /**
      * The code that runs during plugin activation.
      */
-    function activate_send_users_email()
-    {
+    function activate_send_users_email() {
         require_once plugin_dir_path( __FILE__ ) . 'includes/class-send-users-email-activator.php';
         Send_Users_Email_Activator::activate();
     }
-    
+
     /**
      * The code that runs during plugin deactivation.
      */
-    function deactivate_send_users_email()
-    {
+    function deactivate_send_users_email() {
         require_once plugin_dir_path( __FILE__ ) . 'includes/class-send-users-email-deactivator.php';
         Send_Users_Email_Deactivator::deactivate();
     }
-    
+
     register_activation_hook( __FILE__, 'activate_send_users_email' );
     register_deactivation_hook( __FILE__, 'deactivate_send_users_email' );
     /**
@@ -107,19 +99,17 @@ if ( function_exists( 'sue_fs' ) ) {
     /**
      * Begins execution of the plugin.
      */
-    function run_send_users_email()
-    {
+    function run_send_users_email() {
         $plugin = new Send_Users_Email();
         $plugin->run();
     }
-    
+
     run_send_users_email();
     /**
      * Perform Uninstall cleanup and actions
      */
     sue_fs()->add_action( 'after_uninstall', 'sue_fs_uninstall_cleanup_action' );
-    function sue_fs_uninstall_cleanup_action()
-    {
+    function sue_fs_uninstall_cleanup_action() {
         /**
          * Perform cleanup
          */

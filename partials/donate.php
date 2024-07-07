@@ -1,6 +1,5 @@
 <?php
-
-if ( rand( 1, 5 ) == 1 ) {
+if ( rand( 1, 3 ) == 1 ) {
 	?>
     <div class="card shadow">
         <div class="card-body">
@@ -29,11 +28,9 @@ if ( rand( 1, 5 ) == 1 ) {
     </div>
 	<?php
 }
-
 ?>
 <?php
-
-if ( rand( 1, 5 ) == 1 ) {
+if ( rand( 1, 3 ) == 1 ) {
 	?>
     <div class="card shadow">
         <div class="card-body">
