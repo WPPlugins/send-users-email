@@ -16,7 +16,8 @@ if ( ini_get( 'max_execution_time' ) <= 60 ) {
 					echo __( 'Consider sending email to users in batches. Email User feature allows you to filter users by ID range and can be used to send email in batches.',
 						'send-users-email' );
 					?></p>
-
+				<?php
+				?>
 
             </div>
         </div>

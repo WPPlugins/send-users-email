@@ -1,11 +1,11 @@
-=== Send Users Email ===
-Contributors: metalfreek
-Donate link: https://sendusersemail.com
+=== Send Users Email - Email Subscribers, Email Marketing Newsletter ===
+Contributors: paretodigital, metalfreek
+Donate link: https://sendusersemail.com/?utm_source=wp_repo&utm_medium=link&utm_campaign=donate_link
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
-Tested up to: 6.5.5
+Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,81 +13,121 @@ Send Users Email provides a way to send email to all system users either by sele
 
 == Description ==
 
-Send user email allows you to easily send bulk emails by selecting individual user(s) or send bulk messages using role(s).
+This plugin simplifies email communication on your WordPress site. With the free version, you can send personalized emails to individual users or roles, style emails with custom CSS, and log sent emails for 15 days.
 
-This plugin has a very simple interface with necessary features so that you can just send simple emails without having to fiddle around with tons of settings.
+The [PRO version](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=pro_version) adds powerful features like an email queue system to stay within provider limits, email scheduling, user groups, templates, and extended email logs. Whether you're managing large email lists or need more control over your communication, the PRO version offers the tools to boost your efficiency and improve email delivery.
 
 This plugin uses `wp_mail` function to send emails. Any other E-Mail plugin that tap on `wp_mail` functions works with this plugin.
 
-[PRO Version](https://sendusersemail.com/)
+⚡ [PRO Version](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=pro_version) (Free Trial) for emailing groups, roles and batch campaigns
 
-= Features =
-- Send email to users in your site
-- Send email by selecting individual users
-- Send email by selecting roles
-- Placeholder in email to personalize message
-- Ability to add style to your email using CSS
-- Ability to add social icon links to emails
-- Logs error if any when attempting to send email
-- Logs content of sent emails for 15 days
+📚 [Documentation](https://sendusersemail.com/docs/how-to-install/?utm_source=wp_dir&utm_medium=link&utm_campaign=docs) | 🌟 [PRO Features](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=features#pricing) | 🔥 [Get PRO](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=get_pro)
 
-= Pro only Features =
-- All feature of free version
-- Email queue system (slowly send emails so that you stay within your email provider limit and improve delivery)
-- Queue email scheduling (Add emails to queue to be sent at a later dates)
-- User group (Create group and add users to them so that you can send email to these users)
-- Email templates (Sending same text email over and over again? Save it once and reuse it with ease. Save your time)
-- Email styles (Don't know how to style email? Pro version has well crafted email with various color schemes)
-- Placeholder on email subject
-- Ability to set default email style
-- Ability to set if queue should be used by default
-- Logs content of sent emails for 90 days (can be adjusted in settings)
-- Clutter free UI
+== Free Version Features ==
+
+- **Send Emails to Users**: Send emails directly to users on your WordPress site.
+- **Send to Individual Users**: Select specific users to send personalized emails.
+- **Send to User Roles**: Send emails to entire user roles, such as administrators, subscribers, or contributors.
+- **Personalized Emails with Placeholders**: Use placeholders to automatically insert personalized details, like the recipient’s name, into your emails.
+- **Custom CSS for Email Styling**: Add custom CSS to your emails to match your brand's style and improve presentation.
+- **Social Icon Links**: Easily add social media icons with links to your emails.
+- **Error Logging**: If any errors occur during email sending, they are logged for troubleshooting.
+- **Email Logs (15 Days)**: The content of sent emails is stored for 15 days, giving you access to recent communication history.
+
+== PRO Features ==
+
+- **All Free Features Included**: Access all the functionalities available in the free version.
+- **Email Queue System**: Send emails in batches to stay within your email provider's limits and improve delivery rates.
+- **Queue Scheduling**: Schedule emails to be sent at a later time or date, giving you more flexibility in managing campaigns.
+- **User Groups**: Create and manage user groups to send targeted emails to specific segments of your audience.
+- **Email Templates**: Save time by creating and reusing email templates for commonly sent messages.
+- **Pre-designed Email Styles**: Choose from well-crafted, ready-to-use email styles with various color schemes, no CSS required.
+- **Subject Line Placeholders**: Personalize email subject lines with placeholders for higher engagement.
+- **Default Email Styles**: Set a default email style for consistency across your communications.
+- **Optional Queue Default Setting**: Set whether the email queue should be used by default for all emails.
+- **Extended Email Logs (90 Days)**: Logs are retained for 90 days, adjustable in settings, giving you a longer email history for auditing and review.
+- **Clutter-Free UI**: Enjoy an optimized, user-friendly interface designed to improve your workflow.
+
+📚 [Documentation](https://sendusersemail.com/docs/how-to-install/?utm_source=wp_dir&utm_medium=link&utm_campaign=docs) | 🌟 [PRO Features](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=features#pricing) | 🔥 [Get PRO](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=get_pro)
+
+**Also check out our other plugins on WordPress.org**:
+- YASR - [Star Rating Plugin for WordPress](https://wordpress.org/plugins/yet-another-stars-rating/)
+- [Google Reviews Plugin for WordPress](https://wordpress.org/plugins/embedder-for-google-reviews/)
 
 == Installation ==
 
 This section describes how to install the plugin and get it working.
 
-1. Upload the plugin files to the `/wp-content/plugins/send-users-email` directory, or upload plugin zip by going to Upload Plugin section at /wp-admin/plugin-install.php
-2. Activate the plugin through the 'Plugins' screen in WordPress admin
+1. Upload the plugin files to the `/wp-content/plugins/send-users-email` directory, or upload the plugin zip file by going to Upload Plugin section on your WordPress dashboard
+2. Activate the plugin through the 'Plugins' screen in the WordPress dashboard
 
 == Frequently Asked Questions ==
 
 = Can I select individual users? =
 
-Absolutely. Go to `Email Users` page of plugin and select user you want to send email to.
+Absolutely. Go to the `Email Users` page of the plugin and select the user you want to email.
 
 = Can I choose multiple roles? =
 
-Yes. You are able to choose one or many roles at a time and send email.
+Yes. You are able to choose one or multiple roles at a time and email them.
 
-= When is email send? =
+= When are emails sent? =
 
-Emails are processed immediately and there is no delay. However, depending on your hosting or mail service provides, there might be slight delay in delivery. Pro version however has option to send emails via queue.
+Emails are processed immediately and there is no delay. However, depending on your hosting or mail service provides, there might be a slight delay in delivery. The PRO version however has an option to send emails via queue, so they do not get sent all at once.
 
-= I am using Gmail as email service provider (or any other provider) and user are not getting emails. =
+= I am using Gmail as email service provider (or any other provider) and users are not receiving emails. =
 
-This plugin only acts as a bridge between your site and email service provider. Its upto email provider to deliver or block sent emails. If your delivery is not consistent, please contact your email provider support or hosting to see if you are hitting their limit. Plugin does attempt to let you know when your email are not sent. If this happens, please check your logs or email service provider usage for any issues.
+This plugin only acts as a bridge between your site and your email service provider. It's up to the email provider to deliver or block sent emails. If your delivery is not consistent, please contact your email provider support or hosting to see if you are hitting their limit. The plugin does attempt to let you know when your emails are not sent. If this happens, please check your logs or email service provider usage for any issues.
 
 = I have many users in my system and many are not getting the emails? =
 
-Since, processing is happening immediately, low `max execution time` in PHP setting might terminate the process. Try increasing the max execution time. For Pro version of the plugin, you can avoid this issue by adding your emails to queue so that they are sent gradually with help of cron.
+Since, processing is happening immediately, a low `max execution time` in your server's PHP settings might terminate the process. Try increasing the value for max execution time. You can do this yourself or contact your hosting provider to do it on your behalf. With PRO version of the plugin, you can avoid this issue by adding your emails to the sending queue so that they are sent in multiple batches with the help of WP cron.
 
 = I have an issue/question/suggestion/request? =
 
-Please post your issue/question/suggestion/request to support forum. I will try and address it as soon as possible.
+Please post refer to our [support form](https://sendusersemail.com/support/?utm_source=wp_repo&utm_medium=link&utm_campaign=faq_support_link).
 
 = Is there a way to try out the plugin before I install it on my website? =
 
 Absolutely. Try it out at [https://tastewp.org/plugins/send-users-email/](https://tastewp.org/plugins/send-users-email/). Please note that this service doesn't allow outgoing email so you will just be trying out the interface and general idea of the features.
+
+= Does the plugin work with all email providers? =
+
+It works with most major providers, but you should check with your email service if they have specific sending limits.
+
+= Can I personalize the emails I send? =
+
+Yes, both the free and [PRO version](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=pro_version) allow email personalization using placeholders.
+
+= What happens if an email fails to send? =
+
+Errors will be logged for you to review, so you can identify and address any issues.
+
+= What is the benefit of using the email queue system in the PRO version? =
+
+The queue system ensures your emails are sent gradually, preventing your account from being flagged for sending too many emails at once and improving delivery success.
+
+= Can I schedule emails to be sent later with the free version? =
+
+Scheduling is available only in the [PRO version](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=pro_version).
+
+= What’s the difference between the free version’s log retention and the PRO version? =
+
+The free version logs emails for 15 days, while the [PRO version](https://sendusersemail.com/?utm_source=wp_dir&utm_medium=link&utm_campaign=pro_version) keeps logs for 90 days (adjustable).
 
 == Screenshots ==
 
 1. Admin dashboard providing basic overview of users in the system.
 2. Send email to individual users
 3. Send email by selecting roles
+4. Settings area (01)
+5. Settings area (02)
+6. Tags for email personalization
 
 == Changelog ==
+
+= 1.5.4 (2024-07-07) =
+* Compatibility check with latest WP
 
 = 1.5.3 (2024-07-07) =
 * Bug fixes
