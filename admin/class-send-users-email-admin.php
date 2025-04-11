@@ -653,7 +653,7 @@ class Send_Users_Email_Admin {
                         $display_name = $user->display_name;
                         $user_email = sanitize_email( $user->user_email );
                         $user_id = (int) $user->ID;
-                        $user_meta = get_user_meta( user_id: $user->ID );
+                        $user_meta = get_user_meta( $user->ID );
                         $first_name = $user_meta['first_name'][0] ?? '';
                         $last_name = $user_meta['last_name'][0] ?? '';
                         // Replace placeholder with user content
