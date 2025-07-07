@@ -129,9 +129,14 @@ The free version logs emails for 15 days, while the [PRO version](https://sendus
 
 == Changelog ==
 
-= 1.6 (2025-06-19)
-= New feature descriptions
-= Hofix for template tag replacement
+= 1.6.1 (2025-06-26) =
+* Bugfix: user group editing
+* Feature: Support default WooCommerce templates
+* Feature: Unsubscribe option
+
+= 1.6 (2025-06-19) =
+* New feature descriptions
+* Hotfix for template tag replacement
 
 = 1.5.15 (2025-05-27) =
 * Hotfix for escaping html in emails
