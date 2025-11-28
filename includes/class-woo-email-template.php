@@ -12,7 +12,7 @@ class SUE_Woo_Email_Template
     static public function add_woocommerce_dropdown_selection($email_template_scheme)
     {
         if (sue_is_woocommerce_active()) {
-            $email_template_scheme[] = __( 'woocommerce', sue_get_plugin_text_domain() );
+            $email_template_scheme[] = __( 'woocommerce', 'send-users-email' );
         }
         return $email_template_scheme;
     }
@@ -42,7 +42,7 @@ class SUE_Woo_Email_Template
             ['email_heading' => $title]
             );
 
-            echo $email_content;
+            echo wp_kses_post($email_content);
 
             // Output WooCommerce email footer
             wc_get_template( 'emails/email-footer.php' );

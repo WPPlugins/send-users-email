@@ -555,7 +555,7 @@ class Send_Users_Email_Admin {
                             'email_tagline' => $email_tagline,
                         ];
                         $sue_override_user_email_subscription = ( isset( $_REQUEST['sue_override_user_email_subscription'] ) ? sanitize_text_field( $_REQUEST['sue_override_user_email_subscription'] ) : 0 );
-                        $send_mail = $this->send_email( $args_send_mail, $sue_override_user_email_subscription );
+                        $send_mail = $this->send_email( $sue_override_user_email_subscription, $args_send_mail );
                         if ( !$send_mail ) {
                             $total_failed_email++;
                         } else {
@@ -734,7 +734,7 @@ class Send_Users_Email_Admin {
                             'email_tagline' => $email_tagline,
                         ];
                         $sue_override_user_email_subscription = ( isset( $_REQUEST['sue_override_user_email_subscription'] ) ? sanitize_text_field( $_REQUEST['sue_override_user_email_subscription'] ) : 0 );
-                        $send_mail = $this->send_email( $args_send_mail, $sue_override_user_email_subscription );
+                        $send_mail = $this->send_email( $sue_override_user_email_subscription, $args_send_mail );
                         if ( !$send_mail ) {
                             $total_failed_email++;
                         } else {
@@ -1233,7 +1233,7 @@ class Send_Users_Email_Admin {
      * @param mixed $input_requests
      * @return bool
      */
-    private function send_email( $sue_data = [], $sue_override_user_email_subscription ) {
+    private function send_email( $sue_override_user_email_subscription, $sue_data = [] ) {
         $user_id = $sue_data['user_id'];
         $email_style = $sue_data['email_style'];
         $to = $sue_data['to'];

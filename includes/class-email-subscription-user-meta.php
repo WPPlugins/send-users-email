@@ -80,7 +80,7 @@ class SUE_Email_Subscription_User_Meta
         $email_subscription = self::get_email_subscription_meta($user->ID);
 
         $args = [
-            'title'              => esc_html__('Subscribe or Un-Subscribe Email', sue_get_plugin_text_domain()),
+            'title'              => esc_html__('Subscribe or Un-Subscribe Email', 'send-users-email'),
             'email_subscription' => $email_subscription,
             'is_subscribed'      => self::is_email_subscribed($user->ID),
         ];
