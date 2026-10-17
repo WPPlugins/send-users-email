@@ -1,11 +1,11 @@
 === Send Users Email - Email Subscribers, Email Marketing Newsletter ===
 Contributors: webfactory, freemius
-Donate link: https://sendusersemail.com/?utm_source=wp_repo&utm_medium=link&utm_campaign=donate_link
+Donate link: https://sendusersemail.com/
 Tags: email users, email subscribers, email system users, send email, email all users
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,10 @@ The free version logs emails for 15 days, while the [PRO version](https://sendus
 6. Tags for email personalization
 
 == Changelog ==
+= 2.1 (2026-10-17) =
+* Code cleanup
+* Latest Freemius ver
+
 = 2.0.3 (2026-07-27) =
 * Fixed wp cron issues
 
